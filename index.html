@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1b1722">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Formosa">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>App Formosa</title>
+<meta name="claude:search" content="Demonstração navegável do aplicativo de uma igreja, com agenda, estudos, Bíblia, células, relatórios, aprovações e painel administrativo. Funciona em celular, tablet e computador, com visual escuro em roxo e dourado e dados de exemplo.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#08060B;--s:#16121D;--s2:#100C16;--l:#262031;--m:#A49DB0;--a:#B978FF;--g:#D9B470;--ok:#5BD6A0;--no:#FF7A8A;--wa:#F2C063}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#1b1722;color:#fff;font-family:Inter,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;text-align:left}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>body{padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#bar{padding-top:calc(8px + env(safe-area-inset-top))!important}</style>
+</head>
+<body>
+
+<style>
+body{display:flex;flex-direction:column;height:100vh;height:100dvh}
+#bar{flex:none;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 12px;background:#1b1722;border-bottom:1px solid #322b3f;font-size:13px}
+#bar .t{color:var(--m);margin-right:auto}
+#bar select{background:var(--s);border:1px solid #3a3249;border-radius:9px;padding:6px 10px}
+#seg{display:flex;background:var(--s);border-radius:10px;padding:3px}
+#seg button{padding:5px 12px;border-radius:8px}
+#seg button.on{background:var(--a);color:#14091F;font-weight:600}
+#stage{flex:1;min-height:0;position:relative;overflow:hidden}
+#frame{position:absolute;inset:0}
+#stage.dev #frame{inset:auto;left:50%;top:50%;transform-origin:center;border-radius:34px;border:10px solid #050307;box-shadow:0 20px 60px rgba(0,0,0,.6);overflow:hidden;box-sizing:content-box}
+#stage.dev.pc #frame{border-radius:14px}
+@media (max-width:700px){#seg{display:none}#bar .t{font-size:11px}}
+</style>
+<div id="bar">
+  <span class="t">Demonstração · dados de exemplo</span>
+  <label>Perfil <select id="perfil" aria-label="Perfil"></select></label>
+  <div id="seg" role="group" aria-label="Tamanho da tela">
+    <button data-dev="auto" class="on">Auto</button><button data-dev="cel">Celular</button><button data-dev="tab">Tablet</button><button data-dev="pc">PC</button>
+  </div>
+</div>
+
+<style>
+#frame{container:app/size;background:var(--bg)}
+#app{display:flex;flex-direction:column;height:100%;background:var(--bg);position:relative;overflow:hidden}
+#main{flex:1;min-height:0;overflow-y:auto;order:1}
+#page{padding:20px 18px 28px;max-width:1180px;margin:0 auto}
+#nav{order:2;flex:none;display:flex;justify-content:space-around;padding:8px 6px 10px;background:#141019;border-top:1px solid var(--l)}
+#nav .brand,#nav .selo,#nav .extra{display:none}
+#nav button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;min-width:60px;color:#E9E6EF;position:relative}
+#nav button.on{color:var(--a);font-weight:600}
+#nav .badge{position:absolute;top:-4px;right:8px;background:var(--no);color:#14091F;font-size:10px;font-weight:600;border-radius:9px;padding:0 5px}
+@container app (min-width:700px){
+  #app{flex-direction:row}
+  #nav{order:0;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:4px;width:96px;border-top:0;border-right:1px solid var(--l);background:var(--s2);padding:18px 8px;overflow-y:auto}
+  #nav .brand{display:flex;justify-content:center;margin-bottom:16px;flex:none}
+  #nav .brand img.n{display:none}
+  #nav .brand img.s{width:48px}
+  #nav button{padding:10px 2px;border-radius:12px;flex:none}
+  #nav button.on{background:linear-gradient(90deg,#500076,#7B1FA2);color:#fff}
+  #nav .extra{display:flex}
+  #nav .mais{display:none}
+  #page{padding:28px 28px 40px}
+}
+@container app (min-width:1080px){
+  #nav{width:236px;padding:24px 14px}
+  #nav .brand{justify-content:flex-start;align-items:center;gap:10px;padding:0 8px}
+  #nav .brand img.s{width:40px}
+  #nav .brand img.n{display:block;height:22px}
+  #nav button{flex-direction:row;gap:12px;font-size:14px;padding:11px 14px;min-width:0}
+  #nav .badge{position:static;margin-left:auto}
+  #nav .selo{display:block;width:84px;margin:auto 0 0 14px;flex:none}
+  #page{padding:30px 36px 48px}
+}
+</style>
+
+<style>
+h1,h2,h3,.num{font-family:Outfit,system-ui,sans-serif;margin:0}
+h1{font-size:27px;font-weight:800}
+h2{font-size:18px;font-weight:600;margin:22px 0 12px}
+.sub{color:var(--m);font-size:13px;margin-top:4px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.head .l{display:flex;align-items:center;gap:12px;min-width:0}
+.card{background:var(--s);border-radius:18px;padding:16px}
+.stack{display:flex;flex-direction:column;gap:10px}
+.g2,.g3,.g4{display:grid;gap:12px;grid-template-columns:1fr}
+.g4,.kpis{grid-template-columns:1fr 1fr}
+.kpis{display:grid;gap:10px}
+.tiles{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.vids{display:grid;gap:14px 12px;grid-template-columns:1fr 1fr}
+.split{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);align-items:start}
+.split>div>h2:first-child{margin-top:0}
+.form{max-width:640px}
+@container app (min-width:700px){
+  .g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr}
+  .g4,.kpis{grid-template-columns:repeat(4,1fr)}
+  .tiles{grid-template-columns:repeat(4,1fr)}
+  .vids{grid-template-columns:repeat(3,1fr)}
+}
+@container app (min-width:1080px){
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .vids{grid-template-columns:repeat(4,1fr)}
+  .split{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
+  .split>div>h2:first-child{margin-top:0}
+}
+.item{display:flex;gap:12px;align-items:center;background:var(--s);border-radius:16px;padding:12px 14px;width:100%;min-height:64px}
+.item .tx{flex:1;min-width:0}
+.item b{display:block;font-size:14px;font-weight:600}
+.item small{display:block;color:var(--m);font-size:12px;margin-top:3px;line-height:1.45}
+.ib{width:42px;height:42px;flex:none;border-radius:12px;background:var(--l);display:flex;align-items:center;justify-content:center;color:var(--a)}
+.av{width:42px;height:42px;flex:none;border-radius:50%;background:#3A2458;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
+.date{width:46px;text-align:center;flex:none}.date b{font-family:Outfit,system-ui,sans-serif;font-size:22px}.date small{margin:0}
+.tile{background:var(--s);border-radius:18px;padding:14px;min-height:108px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;color:var(--a)}
+.tile span{color:#fff;font-size:14px;font-weight:600;display:block}
+.tile small{color:var(--m);font-size:12px;display:block;margin-top:2px}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 18px;border-radius:15px;background:linear-gradient(90deg,#6A1FB8,#BF2874);font-weight:600;font-size:15px;width:100%;text-align:center}
+.btn.o{background:none;border:1px solid var(--l)}
+.btn.sm{min-height:38px;width:auto;font-size:13px;border-radius:11px;padding:0 14px}
+.btn.ok{background:var(--ok);color:#08060B}
+.row{display:flex;gap:10px;align-items:center}.row>.btn{flex:1}
+.pill{font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap;background:var(--l)}
+.pill.ok{background:#5BD6A022;color:var(--ok)}.pill.no{background:#FF7A8A22;color:var(--no)}.pill.wa{background:#F2C06322;color:var(--wa)}.pill.g{background:#D9B47022;color:var(--g)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.chips button{font-size:13px;font-weight:600;padding:9px 16px;border-radius:999px;border:1px solid var(--l);background:var(--s)}
+.chips button.on{background:#fff;color:#14101B;border-color:#fff}
+.hero{position:relative;border-radius:22px;overflow:hidden;min-height:200px;display:flex;align-items:flex-end;background-size:cover;background-position:center;padding:18px;width:100%}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,6,11,.05),rgba(8,6,11,.88))}
+.hero>*{position:relative}
+.kicker{font-size:11px;font-weight:600;letter-spacing:2px;color:var(--g);text-transform:uppercase}
+.count{display:flex;gap:8px;margin-top:12px}
+.count div{background:rgba(8,6,11,.7);border-radius:12px;padding:8px 0;width:62px;text-align:center}
+.count b{font-family:Outfit,system-ui,sans-serif;font-size:22px;display:block}.count small{font-size:10px;color:var(--m)}
+.vid{display:block;width:100%}
+.vid .th{aspect-ratio:16/10;border-radius:14px;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center}
+.play{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center}
+.vid b{display:block;font-size:13px;margin-top:8px}.vid small{color:var(--m);font-size:12px}
+.f{display:block;margin-bottom:12px}.f>span{display:block;font-size:12px;color:var(--m);margin-bottom:6px}
+.f input,.f textarea,.f select,input.in{width:100%;min-height:48px;background:var(--s);border:1px solid var(--l);border-radius:13px;padding:12px 14px;font-size:15px;color-scheme:dark}
+.f textarea{min-height:90px;resize:vertical}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--m);line-height:1.5;margin:6px 0 16px}
+.chk input{width:20px;height:20px;accent-color:#B978FF;flex:none}
+.note{font-size:12px;color:var(--m);line-height:1.55;margin-top:12px}
+.warn{background:#F2C06318;color:var(--wa);border-radius:13px;padding:12px;font-size:12px;line-height:1.5;margin-bottom:12px}
+.lockbox{border:1px solid rgba(217,180,112,.45);color:var(--g);border-radius:16px;padding:14px 16px;display:flex;gap:10px;align-items:center;font-size:13px}
+.stat .num{font-size:32px;font-weight:800;display:block}.stat small{color:var(--m);font-size:12px}
+.prog{height:7px;border-radius:9px;background:var(--l);margin-top:6px}.prog i{display:block;height:7px;border-radius:9px;background:var(--a)}
+.bars{display:flex;gap:8px;align-items:flex-end;height:170px;margin-top:14px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%;font-size:11px;color:var(--m)}
+.bars i{display:block;width:100%;max-width:38px;border-radius:7px;background:#4A2A73}
+.bars div:last-child i{background:var(--a)}
+.step{display:flex;justify-content:space-between;align-items:center;padding:7px 0;font-size:14px}
+.step .row button{width:38px;height:38px;border-radius:11px;background:var(--l);text-align:center;font-size:20px}
+.step .row b{width:30px;text-align:center;font-family:Outfit,system-ui,sans-serif;font-size:20px}
+.box{width:28px;height:28px;border-radius:9px;border:1px solid var(--l);display:flex;align-items:center;justify-content:center;flex:none;color:transparent}
+.box.on{background:var(--ok);border-color:var(--ok);color:#08060B}
+.dots{display:flex;gap:6px;margin-top:10px}.dots i{flex:1;height:32px;border-radius:8px;background:var(--l)}.dots i.on{background:var(--ok)}
+.vis{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.vis button{font-size:12px;padding:6px 12px;border-radius:999px;border:1px solid var(--l)}
+.vis button.on{background:var(--a);border-color:var(--a);color:#14091F;font-weight:600}
+.verse{line-height:1.75;font-size:var(--fs,17px);max-width:720px}
+.verse sup{color:var(--a);font-weight:600;margin-right:4px;font-size:.65em}
+.verse p{margin:0 0 8px}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px}
+.nums button{height:48px;border-radius:12px;background:var(--s);text-align:center;font-weight:600}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.books button{padding:13px 14px;border-radius:12px;background:var(--s);font-size:14px}
+.cta{margin-top:16px}
+.empty{color:var(--m);font-size:13px;padding:16px;border:1px dashed var(--l);border-radius:16px;text-align:center}
+#toast{position:absolute;left:50%;bottom:88px;transform:translateX(-50%);background:#fff;color:#14101B;border-radius:12px;padding:11px 16px;font-size:13px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.5);width:max-content;max-width:88%;z-index:5;display:none;text-align:center}
+@container app (min-width:700px){#toast{bottom:24px}}
+</style>
+
+<div id="stage"><div id="frame"><div id="app">
+  <div id="main"><div id="page"></div></div>
+  <nav id="nav" aria-label="Menu principal"></nav>
+  <div id="toast" role="status"></div>
+</div></div></div>
+
+<script>
+'use strict';
+const ICON={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',play:'<path d="M7 4.5v15l12-7.5z"/>',cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/>',book:'<path d="M12 6c-2-1.6-5-2-8.5-1.5v14C7 18 10 18.4 12 20c2-1.6 5-2 8.5-1.5v-14C17 4 14 4.4 12 6zM12 6v14"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.5-4 4-5.5 7.5-5.5s6 1.5 7.5 5.5"/>',group:'<circle cx="9" cy="9" r="3.5"/><path d="M2.5 20c1-3.8 3.5-5.2 6.500-5.200s5.500 1.400 6.500 5.200M16 5.800a3.200 3.200 0 0 1 0 6.200M18 15c2 .7 3 2.300 3.500 4.500"/>',heart:'<path d="M12 20S4 15 4 9.200C4 6.500 6 5 8.200 5c1.600 0 3 .9 3.800 2.300C12.800 5.900 14.200 5 15.800 5 18 5 20 6.500 20 9.200 20 15 12 20 12 20z"/>',gift:'<path d="M4 11h16v9H4zM3 7.500h18V11H3zM12 7.500V20M12 7.500C9 7.500 7 6.500 7.500 4.800 8.300 2.800 11.200 4 12 7.500zM12 7.500c3 0 5-1 4.500-2.700C15.700 2.800 12.800 4 12 7.500z"/>',chat:'<path d="M4 5h16v11H10l-5 4v-4H4z"/>',video:'<rect x="3" y="6" width="13" height="12" rx="2.500"/><path d="M16 10.500l5-3v9l-5-3"/>',down:'<path d="M12 4v11M7.500 11l4.500 4.500 4.500-4.500M5 20h14"/>',bible:'<path d="M5 4.500A1.500 1.500 0 0 1 6.500 3H19v15H6.500A1.500 1.500 0 0 0 5 19.500zM5 19.500A1.500 1.500 0 0 0 6.500 21H19M12 6.500v7M9.500 9h5"/>',lock:'<rect x="5" y="10.500" width="14" height="10" rx="2.500"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',back:'<path d="M15 5l-7 7 7 7"/>',check:'<path d="M5 12.500l4.500 4.500L19 7.500"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21"/>',plus:'<path d="M12 5v14M5 12h14"/>',qr:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 20h2"/>',chart:'<path d="M5 20V11M12 20V5M19 20v-6M3 20h18"/>',money:'<rect x="3" y="6" width="18" height="12" rx="2.500"/><circle cx="12" cy="12" r="2.800"/>',doc:'<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',shield:'<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM8.500 12l2.500 2.500 4.500-5"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M5.600 18.400l2.100-2.100M16.300 7.700l2.100-2.100"/>'};
+const ic=(n,s=22)=>`<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="flex:none">${ICON[n]}</svg>`;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const img=n=>`url(img/${n}.jpg)`;
+
+/* ---------- datas ---------- */
+const NOW=new Date();
+const addDays=(n,h=0,m=0)=>{const d=new Date(NOW);d.setDate(d.getDate()+n);d.setHours(h,m,0,0);return d};
+const nextDow=(dow,h,skip=0)=>{let n=(dow-NOW.getDay()+7)%7;if(n===0&&NOW.getHours()>=h)n=7;return addDays(n+7*skip,h)};
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const toDate=(s,t='00:00')=>new Date(s+'T'+t);
+const dd=d=>String(d.getDate()).padStart(2,'0');
+const mon=d=>d.toLocaleDateString('pt-BR',{month:'short'}).replace('.','');
+const dmy=d=>`${dd(d)}/${String(d.getMonth()+1).padStart(2,'0')}`;
+const wk=d=>d.toLocaleDateString('pt-BR',{weekday:'long'}).replace('-feira','');
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const hh=d=>d.getHours()+'h'+(d.getMinutes()?String(d.getMinutes()).padStart(2,'0'):'');
+const daysTo=d=>{const a=new Date(d);a.setHours(0,0,0,0);const b=new Date(NOW);b.setHours(0,0,0,0);return Math.round((a-b)/864e5)};
+const falta=d=>{const n=daysTo(d);return n<=0?'hoje':n===1?'amanhã':`em ${n} dias`};
+
+/* ---------- estado (só na memória desta demonstração) ---------- */
+const ev=(t,d,l,v='todos')=>({t,date:iso(d),time:`${dd2(d.getHours())}:${dd2(d.getMinutes())}`,l,v});
+function dd2(n){return String(n).padStart(2,'0')}
+function seed(){return{
+ perfil:'publico',route:'inicio',arg:null,nome:'',
+ events:[ev('Culto de celebração',nextDow(0,18),'Templo'),ev('Encontro de células',nextDow(3,20),'Nas casas'),ev('Reunião de líderes',nextDow(6,9),'Sala 1','lideres'),ev('Reunião de pregadores',nextDow(2,20),'Gabinete','pregadores'),ev('Culto de celebração',nextDow(0,18,1),'Templo'),ev('Conferência da Família',nextDow(6,19,3),'Templo')],
+ content:[{id:1,t:'A obra do Espírito Santo',tipo:'Apostila',v:'todos',img:'aurora',p:43},{id:2,t:'Primeiros passos',tipo:'Apostila',v:'todos',img:'dunas',p:86},{id:3,t:'Vida de oração',tipo:'Apostila',v:'membros',img:'ondas',p:14},{id:4,t:'Chamados para servir',tipo:'Apostila',v:'membros',img:'luz',p:0},{id:5,t:'Apostila do professor',tipo:'Apostila',v:'lideres',img:'aneis',p:0},{id:6,t:'Orientação para líderes',tipo:'Vídeo',v:'lideres',img:'palco',p:0}],
+ people:[['Ana S.',31,[0,0,1,1,0,0,0,0]],['Bruno M.',17,[1,1,0,1,1,0,0,0]],['Carla L.',14,[0,0,0,0,0,1,0,0],'Visitante'],['Daniel R.',3,[1,1,1,0,1,1,1,1]],['Elisa P.',3,[1,0,1,1,1,1,1,1]],['Felipe T.',3,[1,1,1,1,1,0,1,1]],['Gabriela A.',3,[0,1,1,1,1,1,1,1]]].map((p,i)=>({id:i,n:p[0],dias:p[1],dom:p[2],tipo:p[3]||'Membro',presente:i>2,log:i===1?[['há 3 dias','Mensagem enviada pelo líder']]:[]})),
+ report:{membros:9,visitantes:2,criancas:3,decisoes:1,humor:'Bom',tema:'Família de Deus',texto:'',apoio:false},
+ reports:[{de:'Célula Vista Alegre',tipo:'Célula',info:'11 pessoas · Ótimo'},{de:'Célula Nova Cintra',tipo:'Célula',info:'8 pessoas · Bom'},{de:'Ministério Infantil',tipo:'Ministério',info:'14 pessoas na equipe'}],
+ nCel:13,nMin:5,
+ requests:[{id:1,t:'Vigília jovem',date:iso(addDays(34)),time:'22:00',l:'Templo',por:'líder',st:'Aguardando'},{id:2,t:'Bazar',date:iso(nextDow(6,9)),time:'09:00',l:'Pátio',por:'líder de ministério',st:'Aguardando'}],
+ access:[{n:'Daniel R.',q:'líder de célula',st:''},{n:'Elisa P.',q:'pregadora',st:''},{n:'Felipe T.',q:'líder de ministério',st:''}],
+ cadastros:[{n:'Visitante exemplo',tipo:'Visitante',bairro:'Jardinópolis'}],
+ sermons:[{t:'Família de Deus',ref:'Efésios 2.19-22',quem:'Você',st:'Em preparo',k:0,ideia:'Em Cristo, deixamos de ser estranhos e passamos a ser casa.',top:'1. De fora para dentro (v. 19)\n2. Um só alicerce (v. 20)\n3. Crescendo juntos (v. 21-22)',b:['efes',2]},{t:'Permanecer em Cristo',ref:'João 15.1-8',quem:'Pregador B',st:'Pronta',k:1,ideia:'O fruto nasce de permanecer.',top:'1. A videira\n2. Os ramos\n3. O fruto',b:['joao',15]},{t:'A obra do Espírito Santo',ref:'Atos 2.1-13',quem:'Pregador C',st:'Sem esboço',k:2,ideia:'',top:'',b:['atos',2]}],
+ team:[['Daniel R.','Voz'],['Elisa P.','Teclado'],['Felipe T.','Bateria'],['Gabriela A.','Voz']],
+ gabinete:[{t:'Atendimento pessoal',date:iso(addDays(0)),time:'09:00'},{t:'Aconselhamento de casal',date:iso(addDays(4)),time:'15:00'}],
+ prayers:[],checked:false,meeting:false,filtro:'Todos',mat:'Tudo',fs:17,dias1:14,dias2:30
+}}
+let S=seed();
+
+const PERFIS={publico:'Aberto (sem login)',membro:'Membro cadastrado',lider:'Líder de célula',pregador:'Pregador',ministerio:'Líder de ministério',presidente:'Pastor presidente',adm:'Administrador'};
+const NAV={
+ publico:[['inicio','home','Início'],['conteudos','play','Conteúdos'],['agenda','cal','Agenda'],['estudos','book','Estudos'],['biblia','bible','Bíblia'],['celulas','group','Células']],
+ membro:[['inicio','home','Início'],['conteudos','play','Conteúdos'],['agenda','cal','Agenda'],['estudos','book','Estudos'],['biblia','bible','Bíblia'],['presenca','qr','Presença'],['celulas','group','Células']],
+ lider:[['inicio','home','Minha célula'],['chamada','check','Chamada'],['relatorio','doc','Relatório'],['materiais','book','Materiais'],['pessoas','group','Pessoas'],['agenda','cal','Agenda'],['biblia','bible','Bíblia']],
+ pregador:[['inicio','mic','Pregações'],['agenda','cal','Agenda'],['biblia','bible','Bíblia'],['estudos','book','Estudos'],['conteudos','play','Vídeos']],
+ ministerio:[['inicio','home','Ministério'],['equipe','group','Equipe'],['estudos','book','Ensino'],['agenda','cal','Agenda'],['biblia','bible','Bíblia']],
+ presidente:[['inicio','home','Visão geral'],['relatorios','doc','Relatórios'],['agenda','cal','Agendas'],['financeiro','money','Financeiro'],['gabinete','lock','Gabinete'],['biblia','bible','Bíblia']],
+ adm:[['inicio','chart','Visão geral'],['aprovacoes','shield','Aprovações'],['gestao','book','Conteúdos'],['pessoas','group','Pessoas'],['agenda','cal','Agenda'],['relatorios','doc','Relatórios'],['financeiro','money','Financeiro'],['config','gear','Ajustes']]
+};
+const LIDERANCA=['lider','pregador','ministerio','presidente','adm'];
+const podeVer=c=>S.perfil==='adm'||c.v==='todos'||(c.v==='membros'&&S.perfil!=='publico')||(c.v==='lideres'&&LIDERANCA.includes(S.perfil));
+const podeEvento=e=>e.v==='todos'||['presidente','adm'].includes(S.perfil)||(e.v==='lideres'&&['lider','ministerio','pregador'].includes(S.perfil))||(e.v==='pregadores'&&S.perfil==='pregador');
+const agendaFutura=()=>S.events.filter(e=>daysTo(toDate(e.date))>=0).sort((a,b)=>toDate(a.date,a.time)-toDate(b.date,b.time));
+
+/* ---------- peças ---------- */
+const head=(t,sub,back,right='')=>`<div class="head"><div class="l">${back?`<button data-go="${back}" aria-label="Voltar">${ic('back',26)}</button>`:''}<div><h1>${t}</h1>${sub?`<div class="sub">${sub}</div>`:''}</div></div>${right}</div>`;
+const item=(o)=>`<${o.go||o.act?'button':'div'} class="item" ${o.go?`data-go="${o.go}" data-arg="${o.arg??''}"`:''} ${o.act?`data-act="${o.act}" data-arg="${o.arg??''}"`:''}>${o.pre??`<span class="ib" ${o.cor?`style="color:${o.cor}"`:''}>${ic(o.i)}</span>`}<span class="tx"><b>${o.t}</b>${o.s?`<small>${o.s}</small>`:''}</span>${o.r??(o.go?ic('arrow',20):'')}</${o.go||o.act?'button':'div'}>`;
+const av=n=>`<span class="av">${esc(n.split(' ').map(x=>x[0]).join('').slice(0,2))}</span>`;
+const tile=(go,i,t,s)=>`<button class="tile" data-go="${go}">${ic(i,27)}<div><span>${t}</span><small>${s}</small></div></button>`;
+const field=(l,id,type='text',ph='',v='')=>`<label class="f"><span>${l}</span><input id="${id}" type="${type}" placeholder="${ph}" value="${esc(v)}" autocomplete="off"></label>`;
+const stat=(n,t,c)=>`<div class="card stat"><span class="num" style="color:${c||'#fff'}">${n}</span><small>${t}</small></div>`;
+const evItem=e=>{const d=toDate(e.date,e.time);return item({pre:`<span class="date"><b>${dd(d)}</b><small>${mon(d)}</small></span>`,t:esc(e.t),s:`${cap(wk(d))}, ${hh(d)} · ${esc(e.l)}`,r:e.v!=='todos'?`<span class="pill g">${e.v}</span>`:`<span class="pill">${falta(d)}</span>`})};
+const vid=(n,t,s)=>`<button class="vid" data-act="toast" data-arg="Os vídeos entram com o material da igreja"><div class="th" style="background-image:${img(n)}"><span class="play"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></span></div><b>${t}</b><small>${s}</small></button>`;
+function countdown(d){return `<div class="count" data-count="${+d}">${['dias','horas','min'].map(x=>`<div><b>--</b><small>${x}</small></div>`).join('')}</div>`}
+function tick(){document.querySelectorAll('[data-count]').forEach(el=>{let s=Math.max(0,(+el.dataset.count-Date.now())/1000);const v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60)];el.querySelectorAll('b').forEach((b,i)=>b.textContent=v[i])})}
+const proxCulto=()=>nextDow(0,18);
+const heroCulto=()=>`<div class="hero" style="background-image:${img('aneis')};min-height:300px;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center"><img src="img/selo30.png" alt="30 anos" style="width:130px;margin-bottom:8px"><h1>Aqui você é família</h1><div class="sub" style="color:#ddd">Próximo culto: ${cap(wk(proxCulto()))}, ${dmy(proxCulto())}, 18h</div>${countdown(proxCulto())}</div>`;
+const videos=()=>vid('culto','Culto de domingo','Mensagem completa')+vid('luz','Noite de adoração','Louvor')+vid('aurora','Conferência da Família','3 mensagens')+vid('ondas','Águas vivas','Série');
+
+/* ---------- telas ---------- */
+const V={};
+V.inicio=()=>({publico:homePub,membro:homeMem,lider:homeLider,pregador:homePreg,ministerio:homeMin,presidente:homePres,adm:homeAdm})[S.perfil]();
+const logoHead=(right)=>`<div class="head"><div class="row"><img src="img/marca.png" alt="" style="height:36px"><img src="img/nome.png" alt="Formosa" style="height:21px"></div>${right}</div>`;
+function homePub(){return logoHead(`<button class="btn sm o" data-go="entrar">Entrar</button>`)+`<div class="split"><div>${heroCulto()}
+<div class="tiles" style="margin-top:12px">${tile('celulas','group','Células perto de mim','Encontre a sua')}${tile('estudos','book','Apostilas','Liberadas para todos')}${tile('biblia','bible','Bíblia','Leia no app')}${tile('aovivo','video','Ao vivo','Assista ao culto')}</div>
+<h2>Últimas mensagens</h2><div class="vids">${videos()}</div></div>
+<div><div class="card"><b>Faça parte</b><div class="sub" style="margin-bottom:14px">Crie sua conta e acompanhe sua célula.</div><button class="btn" data-go="cadastro">Criar minha conta</button></div>
+<h2>Agenda</h2><div class="stack">${agendaFutura().filter(podeEvento).slice(0,3).map(evItem).join('')}</div>
+<h2>Quem somos</h2><div class="card sub" style="margin:0;line-height:1.6">Comunidade Evangélica Formosa. Sermos uma família de muitos filhos semelhantes a Jesus, para a glória de Deus Pai.<br><br>Rua Solimões, 35, Jardinópolis, Belo Horizonte · (31) 3386-4818</div></div></div>`}
+function homeMem(){return logoHead(`<button data-go="mais" aria-label="Minha conta">${av(S.nome||'Membro Exemplo')}</button>`)+`<h1>Olá${S.nome?', '+esc(S.nome.split(' ')[0]):''}!</h1><div class="sub" style="margin-bottom:16px">Que bom ter você aqui.</div>
+<div class="split"><div>${heroCulto()}<div class="tiles" style="margin-top:12px">${tile('presenca','qr','Registrar presença',S.checked?'Presença registrada':'Culto de domingo')}${tile('oracao','heart','Pedido de oração','Fale com a gente')}${tile('celulas','group','Minha célula','Quarta, 20h')}${tile('contribuir','gift','Contribuir','Dízimos e ofertas')}</div><h2>Para você</h2><div class="vids">${videos()}</div></div>
+<div><h2>Agenda</h2><div class="stack">${agendaFutura().filter(podeEvento).slice(0,4).map(evItem).join('')}</div><h2>Continue estudando</h2><div class="stack">${S.content.filter(c=>c.tipo==='Apostila'&&podeVer(c)).slice(0,3).map(c=>item({i:'book',t:c.t,s:c.p+'% lido',go:'ler',arg:c.id})).join('')}</div></div></div>`}
+V.entrar=()=>head('Entrar','Na demonstração, escolha um perfil para testar','inicio')+`<div class="form stack">${Object.entries(PERFIS).slice(1).map(([k,t])=>item({i:k==='adm'?'shield':'user',t,act:'perfil',arg:k,r:ic('arrow',20)})).join('')}<button class="btn o" data-go="cadastro">Ainda não tenho conta</button><div class="note">No app de verdade, cada pessoa entra com seu e-mail e a própria senha, e vê só o que o administrador liberou.</div></div>`;
+V.cadastro=()=>head('Criar minha conta','Este cadastro já é o seu login','inicio')+`<form class="form" data-form="cadastro">${field('Nome completo','c-nome','text','Nome e sobrenome')}${field('WhatsApp','c-zap','tel','(31) 9 0000-0000')}${field('E-mail','c-mail','email','voce@email.com')}<div class="g2">${field('Data de nascimento','c-nasc','date')}${field('Bairro','c-bairro','text','Onde você mora')}</div><label class="f"><span>Você é</span><select id="c-tipo"><option>Visitante</option><option>Membro</option></select></label><label class="chk"><input type="checkbox" id="c-ok" required> Autorizo a Formosa a guardar estes dados e falar comigo.</label><button class="btn">Criar conta</button><div class="note">Demonstração: nada é enviado nem salvo. Use dados inventados. A senha será criada somente no app de verdade.</div></form>`;
+V.conteudos=()=>{const all=[['culto','Culto de domingo','Pregações'],['luz','Noite de adoração','Louvor'],['aurora','Conferência da Família','Pregações'],['ondas','Águas vivas','Estudos'],['dunas','No caminho','Estudos'],['palco','Domingo na Formosa','Louvor'],['aneis','Nossos 30 anos','Jovens'],['culto','Encontro de jovens','Jovens']];
+return head('Conteúdos','Pregações, estudos e louvor')+`<button class="hero" style="background-image:${img('culto')};min-height:240px" data-act="toast" data-arg="Os vídeos entram com o material da igreja"><div><div class="kicker">Em destaque</div><h2 style="margin:6px 0 0">Culto de celebração</h2></div></button><div class="chips cta">${['Todos','Pregações','Estudos','Jovens','Louvor'].map(c=>`<button data-act="filtro" data-arg="${c}" class="${S.filtro===c?'on':''}">${c}</button>`).join('')}</div><div class="vids">${all.filter(a=>S.filtro==='Todos'||a[2]===S.filtro).map(a=>vid(a[0],a[1],a[2])).join('')}</div>`};
+V.aovivo=()=>head('Ao vivo','Culto de domingo, 18h','inicio')+`<div class="hero" style="background-image:${img('palco')};min-height:300px;flex-direction:column;align-items:flex-start;justify-content:flex-end"><div class="kicker">Próxima transmissão</div>${countdown(proxCulto())}</div><div class="note">A transmissão do canal da igreja aparece aqui no app de verdade.</div>`;
+V.agenda=()=>{const lista=agendaFutura().filter(podeEvento);const pede=LIDERANCA.includes(S.perfil);
+return head(S.perfil==='presidente'?'Todas as agendas':'Agenda','Calendário geral da igreja',null,pede?`<button class="btn sm" data-go="pedir">${ic('plus',18)}Pedir data</button>`:'')+`<div class="split"><div class="stack">${lista.map(evItem).join('')}</div><div><div class="hero" style="background-image:${img('dunas')};min-height:220px;flex-direction:column;align-items:flex-start;justify-content:flex-end"><div class="kicker">Próximo culto</div><h2 style="margin:6px 0 0">${cap(wk(proxCulto()))}, 18h</h2>${countdown(proxCulto())}</div></div></div>`};
+V.estudos=()=>{const l=S.content.filter(c=>c.tipo==='Apostila'&&podeVer(c));
+return head(S.perfil==='ministerio'?'Matérias de ensino':'Estudos e apostilas',S.perfil==='publico'?'O que o administrador liberou para todos':'Liberadas para o seu perfil')+`<div class="vids">${l.map(c=>`<button class="vid card" style="padding:0;overflow:hidden" data-go="ler" data-arg="${c.id}"><div class="th" style="border-radius:0;background-image:${img(c.img)}"></div><div style="padding:0 12px 14px"><b>${esc(c.t)}</b><small>${c.p}% lido</small><div class="prog"><i style="width:${c.p}%"></i></div></div></button>`).join('')}</div>${S.perfil==='publico'?'<div class="note">Criando sua conta, aparecem mais apostilas.</div>':''}`};
+V.ler=()=>{const c=S.content.find(x=>x.id==S.arg)||S.content[0];return head(esc(c.t),c.tipo,'estudos',`<button class="btn sm o" data-act="toast" data-arg="O download em PDF entra com as apostilas da igreja">${ic('down',18)}Baixar</button>`)+`<div class="form"><div class="hero" style="background-image:${img(c.img)}"></div><div class="verse cta" style="--fs:16px"><p><b>Texto de exemplo.</b> Aqui entra a apostila real da igreja, dividida em lições curtas para ler no celular.</p><p><b>Lição 1.</b> Leia o texto bíblico indicado, anote uma frase que chamou sua atenção e converse sobre ela na célula.</p><p><b>Para pensar:</b> o que você vai praticar nesta semana?</p></div></div>`};
+
+/* Bíblia */
+const BOOKS=[["gen","Gênesis",50],["exod","Êxodo",40],["lev","Levítico",27],["num","Números",36],["deut","Deuteronômio",34],["jos","Josué",24],["juiz","Juízes",21],["rute","Rute",4],["1sa","1 Samuel",31],["2sa","2 Samuel",24],["1rs","1 Reis",22],["2rs","2 Reis",25],["1crn","1 Crônicas",29],["2crn","2 Crônicas",36],["esd","Esdras",10],["nee","Neemias",13],["est","Ester",10],["jo","Jó",42],["sal","Salmos",150],["prov","Provérbios",31],["ecl","Eclesiastes",12],["cant","Cantares",8],["isa","Isaías",66],["jer","Jeremias",52],["lam","Lamentações",5],["eze","Ezequiel",48],["dan","Daniel",12],["ose","Oseias",14],["joel","Joel",3],["amos","Amós",9],["oba","Obadias",1],["jon","Jonas",4],["miq","Miqueias",7],["naum","Naum",3],["hab","Habacuque",3],["sof","Sofonias",3],["ageu","Ageu",2],["zac","Zacarias",14],["mal","Malaquias",4],["mat","Mateus",28],["mar","Marcos",16],["luc","Lucas",24],["joao","João",21],["atos","Atos",28],["rom","Romanos",16],["1cor","1 Coríntios",16],["2cor","2 Coríntios",13],["gal","Gálatas",6],["efes","Efésios",6],["fil","Filipenses",4],["col","Colossenses",4],["1tes","1 Tessalonicenses",5],["2tes","2 Tessalonicenses",3],["1tim","1 Timóteo",6],["2tim","2 Timóteo",4],["tito","Tito",3],["flm","Filemom",1],["heb","Hebreus",13],["tiag","Tiago",5],["1ped","1 Pedro",5],["2ped","2 Pedro",3],["1joao","1 João",5],["2joao","2 João",1],["3joao","3 João",1],["jud","Judas",1],["apo","Apocalipse",22]];
+V.biblia=()=>{const a=S.arg?String(S.arg).split('.'):[];
+ if(!a.length){const g=(l)=>`<div class="books">${l.map(b=>`<button data-go="biblia" data-arg="${b[0]}">${b[1]}</button>`).join('')}</div>`;return head('Bíblia','Bíblia Livre · 66 livros')+`<h2 style="margin-top:0">Antigo Testamento</h2>${g(BOOKS.slice(0,39))}<h2>Novo Testamento</h2>${g(BOOKS.slice(39))}<div class="note">Bíblia Livre (BLIVRE), © Diego Santos, Mario Sérgio e Marco Teles. Licença Creative Commons Atribuição 3.0 Brasil.</div>`}
+ const b=BOOKS.find(x=>x[0]===a[0]);
+ if(a.length===1)return head(b[1],'Escolha o capítulo','biblia')+`<div class="nums">${Array.from({length:b[2]},(_,i)=>`<button data-go="biblia" data-arg="${b[0]}.${i+1}">${i+1}</button>`).join('')}</div>`;
+ const c=+a[1];
+ return head(`${b[1]} ${c}`,'Bíblia Livre',`biblia" data-arg="${b[0]}`,`<div class="row"><button class="btn sm o" data-act="font" data-arg="-1" aria-label="Diminuir letra">A−</button><button class="btn sm o" data-act="font" data-arg="1" aria-label="Aumentar letra">A+</button></div>`)+`<div class="verse" id="texto" data-book="${b[0]}" data-ch="${c}" style="--fs:${S.fs}px">Carregando…</div><div class="row cta" style="max-width:720px">${c>1?`<button class="btn o" data-go="biblia" data-arg="${b[0]}.${c-1}">Anterior</button>`:''}${c<b[2]?`<button class="btn" data-go="biblia" data-arg="${b[0]}.${c+1}">Próximo</button>`:''}</div>`};
+const cache={};
+async function loadBible(){const el=document.getElementById('texto');if(!el)return;const {book,ch}=el.dataset;try{if(!cache[book]){const part=BOOKS.findIndex(x=>x[0]===book)<39?'antigo':'novo';for(const [k,v] of await (await fetch(`biblia/${part}.json`)).json())cache[k]=v}if(!el.isConnected)return;el.innerHTML=cache[book][ch-1].map(v=>`<p><sup>${v[0]}</sup>${esc(v[1])}</p>`).join('')}catch(e){el.textContent='Não foi possível carregar este capítulo.'}}
+
+V.celulas=()=>{const ruas=['M-10 60L400 20','M-10 150C90 120 200 200 400 140','M70 -10L130 240','M250 -10L220 240','M320 -10L390 240','M-10 210L400 215'].map((d,i)=>`<path d="${d}" stroke="#2C2438" stroke-width="${7+i%3*3}" fill="none"/>`).join('');
+return head('Células perto de mim','Encontros em casas',S.perfil==='publico'?'inicio':null)+`<div class="split"><div><svg viewBox="0 0 390 230" role="img" aria-label="Mapa ilustrativo" style="width:100%;border-radius:18px;background:#14101B;display:block">${ruas}<circle cx="190" cy="125" r="24" fill="#5BD6A0" opacity=".2"/><circle cx="190" cy="125" r="8" fill="#5BD6A0"/>${[[105,72],[262,112],[320,182]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="10" fill="#B978FF" stroke="#fff" stroke-width="2.5"/>`).join('')}</svg><div class="note">Mapa ilustrativo.</div></div><div class="stack">${[['Célula Jardinópolis','Quarta, 20h'],['Célula Vista Alegre','Quinta, 20h'],['Célula Nova Cintra','Sábado, 17h']].map(c=>item({i:'home',t:c[0],s:c[1]+' · bairro de exemplo',act:'toast',arg:'No app de verdade, o líder recebe seu contato e envia o endereço',r:'<span class="pill">Quero ir</span>'})).join('')}<div class="note">O endereço completo é enviado pelo líder depois do seu contato.</div></div></div>`};
+V.presenca=()=>{let r=30,c='';const N=25,rnd=()=>(r=(r*16807)%2147483647)/2147483647;for(let y=0;y<N;y++)for(let x=0;x<N;x++){let k=null;for(const [ox,oy] of [[0,0],[N-7,0],[0,N-7]])if(x>=ox-1&&x<=ox+7&&y>=oy-1&&y<=oy+7)k=[x-ox,y-oy];const [i,j]=k||[0,0];const on=k?(i>=0&&i<7&&j>=0&&j<7&&(i===0||i===6||j===0||j===6||(i>=2&&i<=4&&j>=2&&j<=4))):rnd()<.47;if(on)c+=`<rect x="${x}" y="${y}" width="1.02" height="1.02"/>`}
+return head('Presença','Culto de domingo, 18h','inicio')+`<div class="form" style="max-width:420px"><div style="background:#fff;border-radius:26px;padding:26px;text-align:center;color:#14091F"><svg viewBox="0 0 ${N} ${N}" style="width:100%;max-width:240px" fill="#14091F" role="img" aria-label="QR Code ilustrativo">${c}</svg><div style="font-weight:600;font-size:13px;margin-top:12px">Mostre na recepção</div></div><div class="cta">${S.checked?`<div class="item"><span class="ib" style="color:var(--ok)">${ic('check')}</span><span class="tx"><b>Presença registrada</b><small>Obrigado por vir!</small></span></div>`:`<button class="btn" data-act="checkin">${ic('qr',20)}Registrar minha presença</button>`}</div></div>`};
+V.oracao=()=>head('Pedido de oração','Só a liderança pastoral lê','inicio')+`<form class="form" data-form="oracao"><label class="f"><span>Como podemos orar por você?</span><textarea id="o-txt" required></textarea></label><button class="btn">Enviar pedido</button></form>`;
+V.contribuir=()=>head('Contribuir','Dízimos e ofertas','inicio')+`<div class="form stack">${item({i:'money',t:'Pix',s:'[chave Pix oficial da igreja]'})}${item({i:'doc',t:'Transferência',s:'[dados bancários oficiais da igreja]'})}<div class="note">Demonstração: não há chave nem conta real aqui.</div></div>`;
+V.mais=()=>{const extra=NAV[S.perfil].slice(4);const comuns=[['celulas','group','Células perto de mim'],['aovivo','video','Ao vivo'],['oracao','heart','Pedido de oração'],['contribuir','gift','Contribuir'],['conteudos','play','Conteúdos'],['estudos','book','Estudos'],['agenda','cal','Agenda']];
+const vistos=new Set(NAV[S.perfil].slice(0,4).map(n=>n[0]));const l=[...extra,...comuns].filter(n=>!vistos.has(n[0])&&vistos.add(n[0]));
+return head('Mais',PERFIS[S.perfil])+`<div class="tiles">${l.map(n=>tile(n[0],n[1],n[2],'')).join('')}</div><div class="form cta stack">${LIDERANCA.includes(S.perfil)?'<button class="btn o" data-go="pedir">Pedir uma data na agenda</button>':''}<button class="btn o" data-act="perfil" data-arg="publico">${S.perfil==='publico'?'Voltar ao início':'Sair da conta'}</button>${S.perfil==='publico'?'<button class="btn" data-go="entrar">Entrar</button>':''}</div>`};
+
+/* líder de célula */
+function homeLider(){const at=S.people.filter(p=>p.dias>=S.dias1);
+return head('Minha célula','Olá, líder · Célula exemplo',null,`<button class="btn sm" data-go="chamada">${ic('check',18)}Chamada</button>`)+`<div class="kpis">${stat(S.people.length,'pessoas')}${stat(S.people.filter(p=>p.presente).length,'na última chamada','var(--ok)')}${stat(at.length,'para contatar','var(--no)')}${stat(S.people.filter(p=>p.tipo==='Visitante').length,'visitantes','var(--a)')}</div>
+<div class="split cta"><div><h2>Quem precisa de você</h2><div class="stack">${at.map(p=>item({pre:av(p.n),t:esc(p.n),s:p.tipo==='Visitante'?`Visitou há ${p.dias} dias e não voltou`:`${p.dias} dias sem vir${p.dias>=S.dias2?' · avisar o pastor':''}`,go:'pessoa',arg:p.id})).join('')||'<div class="empty">Ninguém pendente.</div>'}</div></div>
+<div><h2>Esta semana</h2><div class="stack">${item({i:'book',t:'Tema: Família de Deus',s:'Estudo, vídeo e quebra-gelo',go:'materiais'})}${item({i:'doc',t:'Relatório do encontro',s:'Leva 1 minuto',go:'relatorio'})}${item({i:'cal',t:'Pedir uma data',s:'Agenda geral da igreja',go:'pedir'})}</div></div></div>`}
+V.pessoas=()=>S.perfil==='adm'?head('Pessoas','300 membros · amostra de exemplo')+`<h2 style="margin-top:0">Novos cadastros</h2><div class="g3">${S.cadastros.map(c=>item({pre:av(c.n),t:esc(c.n),s:esc(c.tipo)+' · '+esc(c.bairro||'bairro não informado'),r:'<span class="pill ok">novo</span>'})).join('')}</div><h2>Membros</h2><div class="g3">${S.people.map(p=>item({pre:av(p.n),t:esc(p.n),s:p.tipo,go:'pessoa',arg:p.id})).join('')}</div>`
+:head('Pessoas','Célula exemplo')+`<div class="g3">${S.people.map(p=>item({pre:av(p.n),t:esc(p.n),s:`${p.tipo} · ${p.dias>=S.dias1?p.dias+' dias sem vir':'frequente'}`,go:'pessoa',arg:p.id})).join('')}</div>`;
+V.pessoa=()=>{const p=S.people.find(x=>x.id==S.arg)||S.people[0];return head(esc(p.n),p.tipo+' · Célula exemplo',S.perfil==='adm'?'pessoas':'inicio')+`<div class="split"><div class="stack"><div class="row"><button class="btn" data-act="toast" data-arg="No app de verdade, abre o WhatsApp">${ic('chat',19)}WhatsApp</button><button class="btn o" data-act="toast" data-arg="No app de verdade, faz a ligação">Ligar</button></div><div class="card"><div class="row" style="justify-content:space-between"><b>Últimos 8 domingos</b><span class="pill ${p.dias>=S.dias1?'wa':'ok'}">${p.dias>=S.dias1?p.dias+' dias sem vir':'frequente'}</span></div><div class="dots">${p.dom.map(d=>`<i class="${d?'on':''}"></i>`).join('')}</div></div></div>
+<div class="stack"><div class="card"><b>Contatos feitos</b>${p.log.map(l=>`<div class="sub">${l[0]} · ${esc(l[1])}</div>`).join('')||'<div class="sub">Nenhum ainda.</div>'}</div>${S.perfil==='adm'?'':`<form data-form="contato"><label class="f"><span>O que aconteceu?</span><input id="p-txt" required placeholder="Ex.: liguei, vem domingo"></label><button class="btn">Registrar contato</button></form>`}<div class="lockbox">${ic('lock',20)}Anotações pastorais: somente pastores</div></div></div>`};
+V.chamada=()=>head('Chamada','Encontro da célula, quarta','inicio')+`<div class="form" style="max-width:860px"><div class="g2">${S.people.map(p=>item({pre:av(p.n),t:esc(p.n),s:p.tipo,act:'presente',arg:p.id,r:`<span class="box ${p.presente?'on':''}" aria-label="${p.presente?'presente':'ausente'}">${ic('check',18)}</span>`})).join('')}</div><form class="row cta" data-form="visitante"><input class="in" id="v-nome" placeholder="Nome do visitante" aria-label="Nome do visitante" required><button class="btn sm o" style="min-height:48px">Adicionar</button></form><button class="btn cta" data-act="salvarChamada">Salvar chamada (${S.people.filter(p=>p.presente).length} presentes)</button></div>`;
+V.relatorio=()=>{const r=S.report;const st=(k,l)=>`<div class="step"><span>${l}</span><div class="row"><button data-act="menos" data-arg="${k}" aria-label="Menos ${l}">−</button><b>${r[k]}</b><button data-act="mais" data-arg="${k}" aria-label="Mais ${l}">+</button></div></div>`;
+return head('Relatório da célula','Célula exemplo','inicio')+`<form class="split" data-form="relatorio"><div class="stack"><div class="card"><b>Quantas pessoas?</b>${st('membros','Membros')}${st('visitantes','Visitantes')}${st('criancas','Crianças')}${st('decisoes','Decisões por Jesus')}</div><div class="card"><b>Como foi o encontro?</b><div class="vis">${['Ótimo','Bom','Regular','Difícil'].map(h=>`<button type="button" data-act="humor" data-arg="${h}" class="${r.humor===h?'on':''}">${h}</button>`).join('')}</div></div></div><div>${field('Tema tratado','r-tema','text','',r.tema)}<label class="f"><span>Testemunhos e pedidos de oração</span><textarea id="r-texto">${esc(r.texto)}</textarea></label><label class="chk"><input type="checkbox" id="r-apoio" ${r.apoio?'checked':''}> Preciso de apoio do pastor</label><button class="btn">Enviar relatório</button></div></form>`};
+V.materiais=()=>{const m=[['Estudos','book','Estudo da semana','PDF · ler ou baixar','ler',1],['Vídeos','video','Vídeo para o líder','Orientação do pastor','conteudos'],['Ideias','chat','Quebra-gelo','Cada um conta uma história da família'],['Ideias','group','Estratégia de crescimento','Cada pessoa convida um amigo'],['Estudos','cal','Próximos temas','Permanecer em Cristo · A obra do Espírito Santo'],['Estudos','doc','Apostila do professor','Só para líderes','ler',5]];
+return head('Materiais','Para o líder de célula','inicio')+`<div class="hero" style="background-image:${img('aurora')}"><div><div class="kicker">Tema desta semana</div><h2 style="margin:6px 0 0">Família de Deus</h2></div></div><div class="chips cta">${['Tudo','Estudos','Vídeos','Ideias'].map(c=>`<button data-act="mat" data-arg="${c}" class="${S.mat===c?'on':''}">${c}</button>`).join('')}</div><div class="g3">${m.filter(x=>S.mat==='Tudo'||x[0]===S.mat).map(x=>item({i:x[1],t:x[2],s:x[3],go:x[4],arg:x[5]})).join('')}</div>`};
+V.pedir=()=>head('Pedir uma data','Agenda geral da igreja','agenda')+`<div class="split"><form data-form="pedido">${field('O que será','d-t','text','Ex.: Encontro de casais')}<div class="g2">${field('Data','d-d','date','',iso(nextDow(6,9)))}${field('Horário','d-h','time','','19:00')}</div>${field('Local','d-l','text','','Templo')}<div id="conflito"></div><button class="btn">Enviar para o adm</button></form><div><h2>Pedidos</h2><div class="stack">${S.requests.slice().reverse().map(q=>item({i:'cal',t:esc(q.t),s:`${dmy(toDate(q.date))} · ${esc(q.time)} · ${esc(q.por)}`,r:`<span class="pill ${q.st==='Aprovado'?'ok':q.st==='Recusado'?'no':'wa'}">${q.st}</span>`})).join('')}</div></div></div>`;
+function conflito(){const d=document.getElementById('d-d'),el=document.getElementById('conflito');if(!d||!el)return;const l=S.events.filter(e=>e.date===d.value);el.innerHTML=l.length?`<div class="warn">Já existe neste dia: ${l.map(e=>esc(e.t)+' às '+esc(e.time)).join(', ')}.</div>`:''}
+
+/* pregador */
+function homePreg(){const sun=k=>nextDow(0,18,k);const r=nextDow(2,20);const meu=S.sermons[0];
+return head('Minhas pregações','Pregador')+`<div class="split"><div><button class="hero" style="background-image:${img('luz')};flex-direction:column;align-items:flex-start;justify-content:flex-end" data-go="esboco" data-arg="0"><div class="kicker">Sua próxima pregação · ${falta(sun(0))}</div><h2 style="margin:6px 0 2px">${esc(meu.t)}</h2><div class="sub">${meu.ref} · ver esboço</div>${countdown(sun(0))}</button><h2>Escala de domingo</h2><div class="stack">${S.sermons.map((s,i)=>item({pre:`<span class="date"><b>${dd(sun(s.k))}</b><small>${mon(sun(s.k))}</small></span>`,t:esc(s.t),s:`${s.ref} · ${s.quem}`,go:'esboco',arg:i,r:`<span class="pill ${s.st==='Pronta'?'ok':s.st==='Em preparo'?'wa':''}">${s.st}</span>`})).join('')}</div></div>
+<div><h2>Reunião de pregadores</h2><div class="card"><b>${cap(wk(r))}, ${dmy(r)} · 20h</b>${countdown(r)}<button class="btn cta ${S.meeting?'ok':''}" data-act="reuniao">${S.meeting?'Presença confirmada':'Confirmar presença'}</button></div></div></div>`}
+V.esboco=()=>{const i=+S.arg||0,s=S.sermons[i];const d=nextDow(0,18,s.k);return head(esc(s.t),`Domingo, ${dmy(d)} · ${falta(d)}`,'inicio',`<span class="pill ${s.st==='Pronta'?'ok':'wa'}">${s.st}</span>`)+`<form class="form" data-form="esboco"><button type="button" class="item" data-go="biblia" data-arg="${s.b[0]}.${s.b[1]}" style="margin-bottom:14px"><span class="ib">${ic('bible')}</span><span class="tx"><b>${s.ref}</b><small>Abrir na Bíblia</small></span>${ic('arrow',20)}</button><label class="f"><span>Ideia central</span><textarea id="s-ideia">${esc(s.ideia)}</textarea></label><label class="f"><span>Tópicos</span><textarea id="s-top" rows="6">${esc(s.top)}</textarea></label><div class="row"><button class="btn o" value="salvar">Salvar</button><button class="btn" value="pronto">Marcar como pronto</button></div></form>`};
+
+/* ministério */
+function homeMin(){return head('Louvor','Meu ministério',null,`<button class="btn sm o" data-go="pedir">Pedir data</button>`)+`<div class="kpis">${stat(S.team.length,'pessoas')}${stat(S.team.length-1,'no último ensaio','var(--ok)')}${stat(2,'materiais','var(--a)')}${stat(1,'ensaio nesta semana')}</div><div class="split cta"><div><h2>Matérias de ensino</h2><div class="stack">${item({i:'book',t:'Fundamentos da adoração',s:'Apostila · 12 páginas',go:'ler',arg:4})}${item({i:'video',t:'Aula em vídeo',s:'Vida de quem serve',go:'conteudos'})}</div><h2>Equipe</h2><div class="stack">${S.team.slice(0,3).map(m=>item({pre:av(m[0]),t:esc(m[0]),s:esc(m[1]),go:'equipe'})).join('')}</div></div>
+<div><h2>Relatório do mês</h2><form class="card" data-form="relmin"><label class="f"><span>Como foi o mês?</span><textarea id="m-txt" required></textarea></label><button class="btn">Enviar ao pastor</button></form></div></div>`}
+V.equipe=()=>head('Equipe',S.team.length+' pessoas no Louvor','inicio')+`<div class="g3">${S.team.map(m=>item({pre:av(m[0]),t:esc(m[0]),s:esc(m[1])})).join('')}</div><form class="form card cta" data-form="equipe">${field('Nome','e-n')}${field('Função','e-f','text','Ex.: violão')}<button class="btn">Adicionar à equipe</button></form>`;
+
+/* pastor presidente */
+const barra=(t,n,tot)=>`<div style="margin-top:12px"><div class="row" style="justify-content:space-between;font-size:13px"><span>${t}</span><b>${n} de ${tot}</b></div><div class="prog"><i style="width:${Math.min(100,n/tot*100)}%"></i></div></div>`;
+function homePres(){return head('Visão geral','Pastor presidente')+`<div class="kpis">${stat(300,'membros')}${stat(241,'presentes domingo','var(--ok)')}${stat(7,'visitantes','var(--a)')}${stat(18,'alertas abertos','var(--no)')}</div><div class="split cta"><div class="stack"><button class="card" data-go="relatorios"><b>Relatórios recebidos</b>${barra('Células',S.nCel,16)}${barra('Ministérios',S.nMin,7)}</button><button class="card" data-go="financeiro"><b>Financeiro do mês</b><div class="row" style="gap:28px;margin-top:10px"><div><small class="sub">Entradas</small><div class="num" style="font-size:22px;color:var(--ok)">R$ 10.000</div></div><div><small class="sub">Saídas</small><div class="num" style="font-size:22px;color:var(--no)">R$ 7.000</div></div></div><div class="sub">valores fictícios</div></button></div>
+<div class="stack"><h2>Gabinete</h2>${S.gabinete.slice(0,3).map(g=>item({i:'lock',cor:'var(--g)',t:`${dmy(toDate(g.date))} · ${esc(g.time)}`,s:esc(g.t),go:'gabinete'})).join('')}<h2>Próximos na agenda</h2>${agendaFutura().slice(0,3).map(evItem).join('')}</div></div>`}
+V.relatorios=()=>head('Relatórios','Células e ministérios')+`<div class="card form">${barra('Células',S.nCel,16)}${barra('Ministérios',S.nMin,7)}</div><h2>Mais recentes</h2><div class="g3">${S.reports.slice().reverse().map(r=>item({i:r.tipo==='Célula'?'home':'group',t:esc(r.de),s:esc(r.info)+(r.texto?'<br>'+esc(r.texto):''),r:r.apoio?'<span class="pill wa">pede apoio</span>':'<span class="pill ok">recebido</span>'})).join('')}</div>`;
+V.financeiro=()=>head('Financeiro','Somente leitura · valores fictícios')+`<div class="kpis">${stat('10.000','entradas (R$)','var(--ok)')}${stat('7.000','saídas (R$)','var(--no)')}${stat('3.000','saldo do mês (R$)')}${stat('16.500','caixa (R$)','var(--a)')}</div><div class="split cta"><div class="card"><b>Entradas por mês (mil R$)</b><div class="bars">${[['jul',8],['ago',9],['set',8.5],['out',9.5],['nov',9],['dez',10]].map(b=>`<div><span>${b[1]}</span><i style="height:${b[1]*9}%"></i>${b[0]}</div>`).join('')}</div></div><div><h2>Lançamentos</h2><div class="stack">${[['Ofertas do culto','+ 2.100','ok'],['Aluguel e contas','− 1.800','no'],['Dízimos','+ 6.400','ok'],['Manutenção','− 650','no']].map(l=>item({i:'money',t:l[0],r:`<span class="pill ${l[2]}">${l[1]}</span>`})).join('')}</div><div class="note">O financeiro é um subsistema separado; os lançamentos entram na etapa dele.</div></div></div>`;
+V.gabinete=()=>S.perfil!=='presidente'?head('Gabinete','')+'<div class="lockbox">Somente o pastor presidente.</div>':head('Gabinete','Atendimentos pessoais · só você vê')+`<div class="split"><div class="stack">${S.gabinete.map(g=>item({pre:`<span class="date"><b>${dd(toDate(g.date))}</b><small>${mon(toDate(g.date))}</small></span>`,t:esc(g.t),s:esc(g.time),r:ic('lock',20)})).join('')}</div><form class="card" data-form="gabinete">${field('Assunto','g-t','text','Ex.: aconselhamento')}<div class="g2">${field('Data','g-d','date','',iso(addDays(2)))}${field('Horário','g-h','time','','10:00')}</div><button class="btn">Marcar atendimento</button></form></div>`;
+
+/* administrador */
+const pend=()=>S.requests.filter(q=>q.st==='Aguardando').length+S.access.filter(a=>!a.st).length;
+function homeAdm(){return head('Visão geral','Administração',null,`<button class="btn sm" data-go="aprovacoes">${pend()} para aprovar</button>`)+`<div class="kpis">${stat(300,'membros')}${stat(241,'presentes domingo','var(--ok)')}${stat(7,'visitantes','var(--a)')}${stat(18,'alertas abertos','var(--no)')}</div><div class="split cta"><div class="stack"><div class="card"><b>Presença nos últimos domingos</b><div class="bars">${[198,214,206,221,190,228,235,241].map((v,i)=>`<div><span>${v}</span><i style="height:${v/3}%"></i>D${i+1}</div>`).join('')}</div></div><h2>Alertas que precisam de atenção</h2>${[['Ana S.','31 dias ausente · Pastor B','Atrasado','no'],['Bruno M.','17 dias ausente · líder da célula','Em contato','wa'],['Carla L.','visitante não voltou · líder','Aberto',''],['Hugo N.','visitante novo · recepção','Feito','ok']].map(a=>item({pre:av(a[0]),t:a[0],s:a[1],r:`<span class="pill ${a[3]}">${a[2]}</span>`})).join('')}</div>
+<div><div class="card"><b>Caminho do visitante</b>${barra('Visitou no mês',24,24)}${barra('Recebeu contato',21,24)}${barra('Voltou',11,24)}${barra('Entrou em célula',5,24)}</div><h2>Último relatório</h2>${(r=>item({i:'doc',t:esc(r.de),s:esc(r.info),go:'relatorios'}))(S.reports[S.reports.length-1])}</div></div>`}
+V.aprovacoes=()=>{const bt=(a,i,st)=>st?`<span class="pill ${st==='Aprovado'?'ok':'no'}">${st}</span>`:`<span class="row"><button class="btn sm ok" data-act="${a}Sim" data-arg="${i}">Aprovar</button><button class="btn sm o" data-act="${a}Nao" data-arg="${i}">Recusar</button></span>`;
+const row=(t,s,b)=>`<div class="card"><b>${t}</b><div class="sub" style="margin-bottom:12px">${s}</div>${b}</div>`;
+return head('Aprovações','Somente administradores')+`<div class="split" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))"><div><h2>Pedidos de data</h2><div class="stack">${S.requests.map((q,i)=>row(esc(q.t),`${dmy(toDate(q.date))} · ${esc(q.time)} · ${esc(q.l)} · pedido por ${esc(q.por)}${q.st==='Aguardando'&&S.events.some(e=>e.date===q.date)?' · <span style="color:var(--wa)">há outro evento no dia</span>':''}`,bt('data',i,q.st==='Aguardando'?'':q.st))).join('')}</div></div><div><h2>Pedidos de acesso</h2><div class="stack">${S.access.map((a,i)=>row(esc(a.n),'Quer acesso de '+a.q,bt('acesso',i,a.st))).join('')}</div></div></div>`};
+V.gestao=()=>head('Conteúdos','Você decide quem vê cada item')+`<div class="split"><div class="stack">${S.content.map((c,i)=>`<div class="card"><b>${esc(c.t)}</b> <span class="pill">${c.tipo}</span><div class="vis" role="group" aria-label="Quem vê">${[['todos','Todos'],['membros','Membros'],['lideres','Líderes'],['adm','Só adm']].map(v=>`<button data-act="vis" data-arg="${i}.${v[0]}" class="${c.v===v[0]?'on':''}">${v[1]}</button>`).join('')}</div></div>`).join('')}</div><form class="card" data-form="publicar"><b>Publicar conteúdo</b><div style="height:12px"></div>${field('Título','k-t')}<label class="f"><span>Tipo</span><select id="k-tipo"><option>Apostila</option><option>Vídeo</option></select></label><button class="btn">Publicar</button><div class="note">Entra como “Só adm” até você liberar.</div></form></div>`;
+V.config=()=>head('Ajustes','Somente administradores')+`<form class="form card" data-form="config">${field('Avisar o líder após quantos dias sem vir','a-1','number','',S.dias1)}${field('Avisar o pastor após quantos dias','a-2','number','',S.dias2)}<button class="btn">Salvar</button><div class="note">Proposta a confirmar: anotações pastorais e assuntos de gabinete não aparecem para o administrador.</div></form>`;
+
+/* ---------- render e ações ---------- */
+const $=id=>document.getElementById(id);
+let last='';
+function render(){
+ const nav=NAV[S.perfil];const cur=S.route;
+ const ativo={ler:'estudos',pessoa:'pessoas',esboco:'inicio',pedir:'agenda'}[cur]||cur;
+ const fora=!nav.slice(0,4).some(n=>n[0]===ativo)&&!['inicio','entrar','cadastro'].includes(ativo);
+ const b=n=>n==='aprovacoes'&&pend()?`<span class="badge">${pend()}</span>`:'';
+ $('nav').innerHTML=`<div class="brand"><img class="s" src="img/marca.png" alt="Formosa"><img class="n" src="img/nome.png" alt=""></div>`+nav.map((n,i)=>`<button data-go="${n[0]}" class="${n[0]===ativo?'on':''} ${i>3?'extra':''}" ${n[0]===ativo?'aria-current="page"':''}>${ic(n[1],23)}<span>${n[2]}</span>${b(n[0])}</button>`).join('')+`<button data-go="mais" class="mais ${cur==='mais'||fora?'on':''}">${ic('menu',23)}<span>Mais</span></button><button data-go="mais" class="extra ${cur==='mais'?'on':''}">${ic('menu',23)}<span>Mais</span></button><img class="selo" src="img/selo30.png" alt="30 anos">`;
+ $('page').innerHTML=(V[cur]||V.inicio)();
+ $('perfil').value=S.perfil;
+ const key=S.perfil+cur+S.arg;if(key!==last){$('main').scrollTop=0;last=key}
+ tick();loadBible();conflito();
+}
+function go(route,arg){S.route=route;S.arg=arg===''||arg===undefined?null:arg;render()}
+function perfil(p){S.perfil=p;go('inicio')}
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',2600)}
+const A={
+ perfil:a=>perfil(a),toast:a=>toast(a),filtro:a=>{S.filtro=a},mat:a=>{S.mat=a},
+ font:a=>{S.fs=Math.min(26,Math.max(14,S.fs+2*a))},
+ checkin:()=>{S.checked=true;toast('Presença registrada')},
+ presente:a=>{const p=S.people[a];p.presente=!p.presente},
+ salvarChamada:()=>{S.people.forEach(p=>{if(p.presente)p.dias=0});toast('Chamada salva')},
+ mais:a=>{S.report[a]++;keepReport()},menos:a=>{keepReport();S.report[a]=Math.max(0,S.report[a]-1)},
+ humor:a=>{keepReport();S.report.humor=a},
+ reuniao:()=>{S.meeting=!S.meeting},
+ dataSim:i=>{const q=S.requests[i];q.st='Aprovado';S.events.push({t:q.t,date:q.date,time:q.time,l:q.l,v:'todos'});toast('Aprovado: já está na agenda geral')},
+ dataNao:i=>{S.requests[i].st='Recusado'},
+ acessoSim:i=>{S.access[i].st='Aprovado';toast('Acesso liberado')},acessoNao:i=>{S.access[i].st='Recusado'},
+ vis:a=>{const [i,v]=a.split('.');S.content[i].v=v}
+};
+function keepReport(){if(!$('r-tema'))return;S.report.tema=$('r-tema').value;S.report.texto=$('r-texto').value;S.report.apoio=$('r-apoio').checked}
+const val=id=>$(id).value.trim();
+const F={
+ cadastro:()=>{const n=val('c-nome');if(!n)return toast('Escreva um nome');S.nome=n;S.cadastros.unshift({n,tipo:val('c-tipo'),bairro:val('c-bairro')});perfil('membro');toast('Conta criada (demonstração)')},
+ oracao:()=>{S.prayers.push(val('o-txt'));go('inicio');toast('Pedido enviado (demonstração)')},
+ contato:()=>{S.people[+S.arg].log.unshift(['hoje',val('p-txt')]);render();toast('Contato registrado')},
+ visitante:()=>{const n=val('v-nome');if(!n)return;S.people.push({id:S.people.length,n,dias:0,dom:[0,0,0,0,0,0,0,1],tipo:'Visitante',presente:true,log:[]});render()},
+ relatorio:()=>{keepReport();const r=S.report;const de='Célula exemplo';const novo=!S.reports.some(x=>x.de===de);S.reports=S.reports.filter(x=>x.de!==de);S.reports.push({de,tipo:'Célula',info:`${r.membros+r.visitantes+r.criancas} pessoas · ${r.humor} · ${r.tema}`,texto:r.texto,apoio:r.apoio});if(novo)S.nCel++;go('inicio');toast('Relatório enviado ao pastor')},
+ relmin:()=>{const de='Ministério de Louvor';const novo=!S.reports.some(x=>x.de===de);S.reports=S.reports.filter(x=>x.de!==de);S.reports.push({de,tipo:'Ministério',info:S.team.length+' pessoas na equipe',texto:val('m-txt')});if(novo)S.nMin++;render();toast('Relatório enviado ao pastor')},
+ pedido:()=>{const t=val('d-t'),d=val('d-d');if(!t||!d)return toast('Preencha o nome e a data');S.requests.push({id:Date.now(),t,date:d,time:val('d-h')||'19:00',l:val('d-l')||'Templo',por:PERFIS[S.perfil].toLowerCase(),st:'Aguardando'});render();toast('Enviado para o adm aprovar')},
+ esboco:sub=>{const s=S.sermons[+S.arg||0];s.ideia=val('s-ideia');s.top=val('s-top');if(sub==='pronto')s.st='Pronta';else if(s.st==='Sem esboço')s.st='Em preparo';render();toast('Esboço salvo')},
+ equipe:()=>{const n=val('e-n');if(!n)return toast('Escreva o nome');S.team.push([n,val('e-f')||'Equipe']);render()},
+ gabinete:()=>{const t=val('g-t'),d=val('g-d');if(!t||!d)return toast('Preencha o assunto e a data');S.gabinete.push({t,date:d,time:val('g-h')});render();toast('Atendimento marcado')},
+ publicar:()=>{const t=val('k-t');if(!t)return toast('Escreva o título');S.content.push({id:S.content.length+1,t,tipo:val('k-tipo'),v:'adm',img:'palco',p:0});render()},
+ config:()=>{S.dias1=+val('a-1')||14;S.dias2=+val('a-2')||30;render();toast('Ajustes salvos')}
+};
+$('app').addEventListener('click',e=>{const g=e.target.closest('[data-go]');const a=e.target.closest('[data-act]');
+ if(a){A[a.dataset.act](a.dataset.arg);if(!['perfil','toast'].includes(a.dataset.act))render();return}
+ if(g)go(g.dataset.go,g.dataset.arg)});
+$('app').addEventListener('submit',e=>{e.preventDefault();F[e.target.dataset.form](e.submitter&&e.submitter.value)});
+$('app').addEventListener('input',e=>{if(e.target.id==='d-d')conflito()});
+$('perfil').innerHTML=Object.entries(PERFIS).map(([k,t])=>`<option value="${k}">${t}</option>`).join('');
+$('perfil').addEventListener('change',e=>perfil(e.target.value));
+
+/* ---------- tamanhos ---------- */
+const DEV={cel:[390,800],tab:[820,1100],pc:[1366,800]};
+let dev='auto';
+function fit(){const st=$('stage'),f=$('frame');st.className=dev==='auto'?'':'dev '+dev;
+ if(dev==='auto'){f.style.cssText='';return}
+ const [w,h]=DEV[dev];const k=Math.min(1,(st.clientWidth-16)/(w+20),(st.clientHeight-16)/(h+20));
+ f.style.width=w+'px';f.style.height=h+'px';f.style.transform=`translate(-50%,-50%) scale(${k})`}
+$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dev=b.dataset.dev;$('seg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));fit()});
+addEventListener('resize',fit);
+setInterval(tick,30000);
+function start(data){if(data&&data.S&&data.S.perfil){S=Object.assign(seed(),data.S)}fit();render()}
+window.claude?.hot?.snapshot(()=>({S}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>
