@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="img/icone-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <title>App Formosa</title>
-<meta name="claude:search" content="Demonstração navegável do aplicativo de uma igreja, com calendário do mês nas cores das quatro etapas do ano, agenda individual por perfil, escalas dos ministérios com convite, aceite e resumo para WhatsApp, estudos, Bíblia, células, relatórios, aprovações e painel administrativo. Funciona em celular, tablet e computador, com visual escuro em roxo e dourado e dados de exemplo.">
+<meta name="claude:search" content="Demonstração navegável do aplicativo de uma igreja, com calendário do mês nas cores das quatro etapas do ano, agenda individual por perfil, Bíblia em três versões com notas, escalas dos ministérios com convite, aceite e resumo para WhatsApp, estudos, Bíblia, células, relatórios, aprovações e painel administrativo. Funciona em celular, tablet e computador, com visual escuro em roxo e dourado e dados de exemplo.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Inter:wght@400;500;600&display=swap">
 <style>
 :root{--bg:#08060B;--s:#16121D;--s2:#100C16;--l:#262031;--m:#A49DB0;--a:#B978FF;--g:#D9B470;--ok:#5BD6A0;--no:#FF7A8A;--wa:#F2C063}
@@ -307,10 +307,57 @@ a.btn{color:#08160F;text-decoration:none;background:var(--ok)}
 .min .tx{flex:1;min-width:0}.min b{display:block;font-family:Outfit,system-ui,sans-serif;font-size:18px;font-weight:600}.min small{font-size:13px;color:var(--m)}
 </style>
 
+<style>
+.bbar{display:flex;align-items:center;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.duo2{display:flex;gap:2px;margin-right:auto}
+.duo2 button{min-height:44px;padding:0 16px;background:var(--l);font-weight:600;font-size:15px;border-radius:0 22px 22px 0}
+.duo2 button:first-child{border-radius:22px 0 0 22px}
+.duo2 button:only-child{border-radius:22px}
+.bbar .ico{width:44px;height:44px;border-radius:14px;border:1px solid var(--l);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
+.verse [data-act=verso]{cursor:pointer;border-radius:8px;padding:2px 6px;margin:0 -6px 6px;-webkit-tap-highlight-color:transparent}
+.verse [data-act=verso].on{background:#4A2A73}
+.verse [data-act=verso].on sup{color:#fff}
+.verse .nt{color:var(--g);font-size:.7em;margin-left:6px;font-weight:600}
+.verse .tit{color:var(--m);font-style:italic;font-size:.9em}
+#sel{position:sticky;bottom:10px;z-index:2;display:none;background:#fff;color:#14101B;border-radius:18px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.55);max-width:720px;margin-top:14px}
+#sel.on{display:block}
+#sel .tt{display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:15px;padding-left:4px}
+#sel .tt button{width:44px;height:44px;display:flex;align-items:center;justify-content:center;margin:-6px -4px -2px 0}
+#sel .ac{display:flex;gap:8px;flex-wrap:wrap}
+#sel .ac button{flex:1 1 auto;min-height:46px;border-radius:13px;border:1px solid #CFC9D6;padding:0 12px;font-weight:600;font-size:14px;text-align:center}
+#sel .ac button:first-child{background:#6A1FB8;border-color:#6A1FB8;color:#fff}
+#painel{position:absolute;inset:0;z-index:4;display:none;align-items:flex-end;justify-content:center}
+#painel.on{display:flex}
+#painel .fundo{position:absolute;inset:0;width:100%;background:rgba(8,6,11,.72)}
+#painel .fl{position:relative;width:100%;max-height:88%;overflow-y:auto;border-radius:28px 28px 0 0;background:#1B1624;padding:20px 16px 24px;border-top:1px solid #3A3249}
+#painel .cab{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-left:4px}
+#painel .cab h2{margin:0;font-size:21px;font-weight:700}
+#painel .cab button{width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+.vers{border-radius:20px;padding:10px;margin-bottom:8px;border:1px solid transparent}
+.vers.on{background:#2C2140;border-color:#5A3D86}
+.vers .es{display:flex;align-items:center;gap:14px;width:100%}
+.vers .sg{width:62px;height:62px;flex:none;border-radius:13px;background:#F6EEF9;color:#2A1140;display:flex;align-items:center;justify-content:center;text-align:center;font-family:Outfit,system-ui,sans-serif;font-weight:700;font-size:14px;line-height:1.1}
+.vers small{display:block;color:var(--m);font-size:12px;line-height:1.45}
+.vers b{display:block;font-size:15px;line-height:1.3;margin:2px 0}
+.vers .bx{display:flex;align-items:center;gap:8px;margin:8px 0 0 76px;flex-wrap:wrap}
+.vers .bx .btn{min-height:44px}
+.cit{border-left:3px solid var(--a);padding:2px 0 2px 12px;color:#D9D3E3;font-size:14px;line-height:1.6;max-height:150px;overflow-y:auto;margin-bottom:14px}
+.nota p{margin:10px 0 0;font-size:15px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.nota .row{flex-wrap:wrap;margin-top:12px}.nota .row .btn{flex:none;min-height:44px}
+#folha .gag{margin-top:14px;padding:14px;border-radius:16px;background:#F5F3F7;font-size:14px;color:#55505C}
+#folha .gag a,.gcal{display:flex;align-items:center;gap:9px;min-height:46px;margin-top:8px;padding:8px 14px;border-radius:13px;font-weight:600;font-size:14px;text-decoration:none}
+#folha .gag a{background:#fff;border:1px solid #CFC9D6;color:#2F2C33}
+.gcal{border:1px solid var(--l);color:#fff}
+.capa{width:64px;height:84px;flex:none;border-radius:10px;background-size:cover;background-position:center}
+.f input[type=file]{padding:10px;font-size:13px;min-height:50px}
+@container app (min-width:700px){#painel{align-items:center}#painel .fl{width:560px;border-radius:28px}}
+</style>
+
 <div id="stage"><div id="frame"><div id="app">
   <div id="main"><div id="page"></div></div>
   <nav id="nav" aria-label="Menu principal"></nav>
   <div id="folha"></div>
+  <div id="painel"></div>
   <div id="toast" role="status"></div>
 </div></div></div>
 
@@ -374,7 +421,7 @@ function seed(){return{
  esc:seedEsc(),
  perfil:'publico',route:'inicio',arg:null,nome:'',
  events:[ev('Reunião de líderes',nextDow(6,9),'Sala 1',['lider','ministerio','pregador']),ev('Reunião de pregadores',nextDow(2,20),'Gabinete',['pregador']),ev('Conferência da Família',nextDow(6,19,3),'Templo')],
- content:[{id:1,t:'A obra do Espírito Santo',tipo:'Apostila',v:'todos',img:'aurora',p:43},{id:2,t:'Primeiros passos',tipo:'Apostila',v:'todos',img:'dunas',p:86},{id:3,t:'Vida de oração',tipo:'Apostila',v:'membros',img:'ondas',p:14},{id:4,t:'Chamados para servir',tipo:'Apostila',v:'membros',img:'luz',p:0},{id:5,t:'Apostila do professor',tipo:'Apostila',v:'lideres',img:'aneis',p:0},{id:6,t:'Orientação para líderes',tipo:'Vídeo',v:'lideres',img:'palco',p:0}],
+ content:[{id:1,t:'A obra do Espírito Santo',tipo:'Apostila',v:'todos',img:'aurora',p:43},{id:2,t:'Primeiros passos',tipo:'Apostila',v:'todos',img:'dunas',p:86},{id:3,t:'Vida de oração',tipo:'Apostila',v:['membro'],img:'ondas',p:14},{id:4,t:'Chamados para servir',tipo:'Apostila',v:['membro'],img:'luz',p:0},{id:5,t:'Apostila do professor',tipo:'Apostila',v:['lider','ministerio','pregador','presidente'],img:'aneis',p:0},{id:6,t:'Orientação para líderes',tipo:'Vídeo',v:['lider','ministerio','pregador','presidente'],img:'palco',p:0}],
  people:[['Ana S.',31,[0,0,1,1,0,0,0,0]],['Bruno M.',17,[1,1,0,1,1,0,0,0]],['Carla L.',14,[0,0,0,0,0,1,0,0],'Visitante'],['Daniel R.',3,[1,1,1,0,1,1,1,1]],['Elisa P.',3,[1,0,1,1,1,1,1,1]],['Felipe T.',3,[1,1,1,1,1,0,1,1]],['Gabriela A.',3,[0,1,1,1,1,1,1,1]]].map((p,i)=>({id:i,n:p[0],dias:p[1],dom:p[2],tipo:p[3]||'Membro',presente:i>2,log:i===1?[['há 3 dias','Mensagem enviada pelo líder']]:[]})),
  report:{membros:9,visitantes:2,criancas:3,decisoes:1,humor:'Bom',tema:'Família de Deus',texto:'',apoio:false},
  reports:[{de:'Célula Vista Alegre',tipo:'Célula',info:'11 pessoas · Ótimo'},{de:'Célula Nova Cintra',tipo:'Célula',info:'8 pessoas · Bom'},{de:'Ministério Infantil',tipo:'Ministério',info:'14 pessoas na equipe'}],
@@ -397,10 +444,14 @@ const NAV={
  pregador:[['inicio','mic','Pregações'],['agenda','cal','Agenda'],['biblia','bible','Bíblia'],['estudos','book','Estudos'],['conteudos','play','Vídeos']],
  ministerio:[['inicio','home','Ministério'],['escalas','escala','Escalas'],['agenda','cal','Agenda'],['equipe','group','Equipe'],['estudos','book','Ensino'],['biblia','bible','Bíblia']],
  presidente:[['inicio','home','Visão geral'],['relatorios','doc','Relatórios'],['agenda','cal','Agendas'],['financeiro','money','Financeiro'],['gabinete','lock','Gabinete'],['biblia','bible','Bíblia']],
- adm:[['inicio','chart','Visão geral'],['aprovacoes','shield','Aprovações'],['agenda','cal','Agenda'],['gestao','book','Conteúdos'],['pessoas','group','Pessoas'],['escalas','escala','Escalas'],['relatorios','doc','Relatórios'],['financeiro','money','Financeiro'],['config','gear','Ajustes']]
+ adm:[['inicio','chart','Visão geral'],['aprovacoes','shield','Aprovações'],['agenda','cal','Agenda'],['gestao','book','Estudos'],['pessoas','group','Pessoas'],['escalas','escala','Escalas'],['relatorios','doc','Relatórios'],['financeiro','money','Financeiro'],['config','gear','Ajustes']]
 };
 const LIDERANCA=['lider','pregador','ministerio','presidente','adm'];
-const podeVer=c=>S.perfil==='adm'||c.v==='todos'||(c.v==='membros'&&S.perfil!=='publico')||(c.v==='lideres'&&LIDERANCA.includes(S.perfil));
+const podeVer=c=>{const v=listaV(c.v);return S.perfil==='adm'||v.includes('todos')||v.includes(S.perfil)||(v.includes('membro')&&S.perfil!=='publico')};
+const PUBC=[['todos','Todos'],['membro','Membros e liderança'],['lider','Líderes de célula'],['ministerio','Líderes de ministério'],['pregador','Pastores e pregadores'],['presidente','Pastor presidente'],['adm','Guardado, só o adm']];
+const nomesC=v=>PUBC.filter(p=>listaV(v).includes(p[0])).map(p=>p[1]).join(', ');
+const espera=c=>listaV(c.v).includes('adm');
+const capaDe=c=>c.capa?`url(${c.capa})`:img(c.img);
 const PUB=[['todos','Todos'],['membro','Membros'],['lider','Líderes de célula'],['ministerio','Líderes de ministério'],['pregador','Pastores e pregadores'],['presidente','Pastor presidente'],['adm','Só adm e presidente']];
 const listaV=v=>Array.isArray(v)?v:[v];
 const nomesV=v=>PUB.filter(p=>listaV(v).includes(p[0])).map(p=>p[1]).join(', ');
@@ -436,7 +487,7 @@ function homePub(){return logoHead(`<button class="btn sm o" data-go="entrar">En
 <h2>Quem somos</h2><div class="card sub" style="margin:0;line-height:1.6">Comunidade Evangélica Formosa. Sermos uma família de muitos filhos semelhantes a Jesus, para a glória de Deus Pai.<br><br>Rua Solimões, 35, Jardinópolis, Belo Horizonte · (31) 3386-4818</div></div></div>`}
 function homeMem(){return logoHead(`<button data-go="mais" aria-label="Minha conta">${av(S.nome||'Membro Exemplo')}</button>`)+`<h1>Olá${S.nome?', '+esc(S.nome.split(' ')[0]):''}!</h1><div class="sub" style="margin-bottom:16px">Que bom ter você aqui.</div>${pendMinhas()?`<div style="margin-bottom:14px">${item({i:'escala',cor:'var(--wa)',t:'Você foi escalado',s:pendMinhas()===1?'1 convite esperando sua resposta':pendMinhas()+' convites esperando sua resposta',go:'escalas'})}</div>`:''}
 <div class="split"><div>${heroCulto()}<div class="tiles" style="margin-top:12px">${tile('presenca','qr','Registrar presença',S.checked?'Presença registrada':'Culto de domingo')}${tile('oracao','heart','Pedido de oração','Fale com a gente')}${tile('celulas','group','Minha célula',S.cel.dia+', '+esc(S.cel.hora))}${tile('contribuir','gift','Contribuir','Dízimos e ofertas')}</div><h2>Para você</h2><div class="vids">${videos()}</div></div>
-<div><h2>Agenda</h2><div class="stack">${agendaFutura().slice(0,4).map(evItem).join('')}</div><h2>Continue estudando</h2><div class="stack">${S.content.filter(c=>c.tipo==='Apostila'&&podeVer(c)).slice(0,3).map(c=>item({i:'book',t:c.t,s:c.p+'% lido',go:'ler',arg:c.id})).join('')}</div></div></div>`}
+<div><h2>Agenda</h2><div class="stack">${agendaFutura().slice(0,4).map(evItem).join('')}</div><h2>Continue estudando</h2><div class="stack">${S.content.filter(c=>c.tipo!=='Vídeo'&&podeVer(c)).slice(0,3).map(c=>item({i:'book',t:esc(c.t),s:c.p+'% lido',go:'ler',arg:c.id})).join('')}</div></div></div>`}
 V.entrar=()=>head('Entrar','Na demonstração, escolha um perfil para testar','inicio')+`<div class="form stack">${Object.entries(PERFIS).slice(1).map(([k,t])=>item({i:k==='adm'?'shield':'user',t,act:'perfil',arg:k,r:ic('arrow',20)})).join('')}<button class="btn o" data-go="cadastro">Ainda não tenho conta</button><div class="note">No app de verdade, cada pessoa entra com seu e-mail e a própria senha, e vê só o que o administrador liberou.</div></div>`;
 V.cadastro=()=>head('Criar minha conta','Este cadastro já é o seu login','inicio')+`<form class="form" data-form="cadastro">${field('Nome completo','c-nome','text','Nome e sobrenome')}${field('WhatsApp','c-zap','tel','(31) 9 0000-0000')}${field('E-mail','c-mail','email','voce@email.com')}<div class="g2">${field('Data de nascimento','c-nasc','date')}${field('Bairro','c-bairro','text','Onde você mora')}</div><label class="f"><span>Você é</span><select id="c-tipo"><option>Visitante</option><option>Membro</option></select></label><label class="chk"><input type="checkbox" id="c-ok" required> Autorizo a Formosa a guardar estes dados e falar comigo.</label><button class="btn">Criar conta</button><div class="note">Demonstração: nada é enviado nem salvo. Use dados inventados. A senha será criada somente no app de verdade.</div></form>`;
 V.conteudos=()=>{const all=[['culto','Culto de domingo','Pregações'],['luz','Noite de adoração','Louvor'],['aurora','Conferência da Família','Pregações'],['ondas','Águas vivas','Estudos'],['dunas','No caminho','Estudos'],['palco','Domingo na Formosa','Louvor'],['aneis','Nossos 30 anos','Jovens'],['culto','Encontro de jovens','Jovens']];
@@ -504,24 +555,77 @@ function folha(){const el=$('folha');const era=el.classList.contains('on');if(!S
  const d=toDate(S.dia),E=etapaDo(d.getMonth()),ev=doDia(d),lig=S.lem[S.perfil+S.dia],cel=S.perfil==='lider'&&diaDeCelula(S.dia),top=el.querySelector('.fl')?.scrollTop||0;
  el.style.cssText=etVars(E);el.className='on';
  el.innerHTML=`<button class="fundo" data-act="fechaDia" tabindex="-1" aria-label="Fechar"></button><div class="fl" role="dialog" aria-modal="true" aria-label="${d.getDate()} de ${MESES[d.getMonth()]}"><div class="tp"><span class="n">${d.getDate()}</span><div><h2>${cap(d.toLocaleDateString('pt-BR',{weekday:'long'}))}</h2>${MESES[d.getMonth()]} de ${d.getFullYear()}</div><button class="x" data-act="fechaDia" aria-label="Fechar"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="cp">${ev.map(e=>`<div class="ev"><h3><i style="background:${{jf:'#3A3640',exp:'#D9B470'}[e.k]||(e.k==='vit'||e.k==='res'?E.tinta:E.cor)}"></i>${esc(e.t)}</h3>${e.desc?`<p>${esc(e.desc)}</p>`:''}<div class="if">${REL}${esc(e.time)}</div><div class="if">${PIN}${esc(e.l)}</div>${e.v==='todos'?'':`<span class="tag">${e.v==='meu'?'Só você vê':'Para: '+nomesV(e.v)}</span>`}${e.esb!==undefined?`<div><button class="lk" data-go="esboco" data-arg="${e.esb}">Abrir esboço</button></div>`:''}${e.escala?`<div><button class="lk" data-go="escala" data-arg="${e.escala}">Abrir escala</button></div>`:''}${e.gab?'<div><button class="lk" data-go="gabinete">Abrir gabinete</button></div>':''}${e.i===undefined?'':e.rep?`<span class="tag" style="margin-left:6px">${textoRep(e.rep,e.date)}</span><div><button class="lk" data-act="pulaMeu" data-arg="${e.i}">Tirar só este dia</button><button class="lk" data-act="paraMeu" data-arg="${e.i}">Parar de repetir</button></div>`:`<div><button class="lk" data-act="tiraMeu" data-arg="${e.i}">Remover da minha agenda</button></div>`}</div>`).join('')||'<p style="padding:20px 0 4px;margin:0;color:#55505C">Nenhum evento marcado neste dia.</p>'}
-${ev.length?`<button class="bt ${lig?'o':''}" data-act="lembrar" aria-pressed="${!!lig}">${lig?'Lembrete ligado':'Quero ser lembrado'}</button>`:''}
+${ev.length?`<button class="bt ${lig?'o':''}" data-act="lembrar" aria-pressed="${!!lig}">${lig?'Lembrete ligado':'Quero ser lembrado'}</button>${lig?`<div class="gag"><b style="color:#2F2C33">Colocar no Google Agenda</b><br>Ele avisa no celular pelo app do Google.${ev.map(e=>gBotao(e,e.gab?'Atendimento, '+e.time:e.t+', '+e.time)).join('')}</div>`:''}`:''}
 ${S.perfil==='publico'?'':`<details><summary>Marcar na minha agenda</summary><form data-form="marcar"><label class="f"><span>Tipo</span><select id="a-s">${TIPOS[S.perfil].filter(t=>t!=='Célula'||diaDeCelula(S.dia)).map(t=>`<option value="${t}">${t==='Pregar'?'Dia de pregar':t}</option>`).join('')}</select></label>${S.perfil==='lider'&&!diaDeCelula(S.dia)?'<p style="font-size:13px;margin:-4px 0 12px;color:#55505C">Para marcar célula, escolha uma segunda, terça ou quinta.</p>':''}${field('O que é (opcional)','a-t','text',S.perfil==='ministerio'?'Ex.: ensaio da dança':'Ex.: reunião da equipe')}<div class="g2">${field('Horário','a-h','time','',cel?S.cel.hora:'19:00')}${field('Local','a-l','text','',cel?'Nas casas':'Templo')}</div>${REPETE.includes(S.perfil)?`<fieldset class="pub"><legend>Repetir</legend>${[[0,'Só neste dia'],[7,'Toda semana'],[14,'De 15 em 15 dias']].map(o=>`<label><input type="radio" name="a-r" value="${o[0]}" ${o[0]?'':'checked'}><span>${o[1]}</span></label>`).join('')}</fieldset>`:''}<button class="bt" style="margin-top:4px">Salvar</button><p style="font-size:13px;line-height:1.5;color:#55505C;margin:12px 0 0">Só você vê.</p></form></details><button class="bt o" style="margin-top:12px" data-act="pedirDia">${S.perfil==='adm'?'Adicionar evento da igreja':'Pedir para a agenda da igreja'}</button>`}</div></div>`;
  if(era)el.querySelector('.fl').scrollTop=top;else el.querySelector('.x').focus({preventScroll:true})}
 
-V.estudos=()=>{const l=S.content.filter(c=>c.tipo==='Apostila'&&podeVer(c));
-return head(S.perfil==='ministerio'?'Matérias de ensino':'Estudos e apostilas',S.perfil==='publico'?'O que o administrador liberou para todos':'Liberadas para o seu perfil')+`<div class="vids">${l.map(c=>`<button class="vid card" style="padding:0;overflow:hidden" data-go="ler" data-arg="${c.id}"><div class="th" style="border-radius:0;background-image:${img(c.img)}"></div><div style="padding:0 12px 14px"><b>${esc(c.t)}</b><small>${c.p}% lido</small><div class="prog"><i style="width:${c.p}%"></i></div></div></button>`).join('')}</div>${S.perfil==='publico'?'<div class="note">Criando sua conta, aparecem mais apostilas.</div>':''}`};
-V.ler=()=>{const c=S.content.find(x=>x.id==S.arg)||S.content[0];return head(esc(c.t),c.tipo,'estudos',`<button class="btn sm o" data-act="toast" data-arg="O download em PDF entra com as apostilas da igreja">${ic('down',18)}Baixar</button>`)+`<div class="form"><div class="hero" style="background-image:${img(c.img)}"></div><div class="verse cta" style="--fs:16px"><p><b>Texto de exemplo.</b> Aqui entra a apostila real da igreja, dividida em lições curtas para ler no celular.</p><p><b>Lição 1.</b> Leia o texto bíblico indicado, anote uma frase que chamou sua atenção e converse sobre ela na célula.</p><p><b>Para pensar:</b> o que você vai praticar nesta semana?</p></div></div>`};
+V.estudos=()=>{const l=S.content.filter(c=>c.tipo!=='Vídeo'&&podeVer(c));
+return head(S.perfil==='ministerio'?'Matérias de ensino':'Estudos e apostilas',S.perfil==='publico'?'O que o administrador liberou para todos':'Liberadas para o seu perfil')+`<div class="vids">${l.map(c=>`<button class="vid card" style="padding:0;overflow:hidden" data-go="ler" data-arg="${c.id}"><div class="th" style="border-radius:0;background-image:${capaDe(c)}"></div><div style="padding:0 12px 14px"><b>${esc(c.t)}</b><small>${c.p}% lido</small><div class="prog"><i style="width:${c.p}%"></i></div></div></button>`).join('')}</div>${S.perfil==='publico'?'<div class="note">Criando sua conta, aparecem mais apostilas.</div>':''}`};
+V.ler=()=>{const c=S.content.find(x=>x.id==S.arg&&podeVer(x))||S.content.find(podeVer);if(!c)return V.estudos();return head(esc(c.t),c.tipo,'estudos',`<button class="btn sm o" data-act="toast" data-arg="O download em PDF entra com as apostilas da igreja">${ic('down',18)}Baixar</button>`)+`<div class="form"><div class="hero" style="background-image:${capaDe(c)}"></div><div class="verse cta" style="--fs:16px"><p><b>Texto de exemplo.</b> Aqui entra a apostila real da igreja, dividida em lições curtas para ler no celular.</p><p><b>Lição 1.</b> Leia o texto bíblico indicado, anote uma frase que chamou sua atenção e converse sobre ela na célula.</p><p><b>Para pensar:</b> o que você vai praticar nesta semana?</p></div></div>`};
 
 /* Bíblia */
 const BOOKS=[["gen","Gênesis",50],["exod","Êxodo",40],["lev","Levítico",27],["num","Números",36],["deut","Deuteronômio",34],["jos","Josué",24],["juiz","Juízes",21],["rute","Rute",4],["1sa","1 Samuel",31],["2sa","2 Samuel",24],["1rs","1 Reis",22],["2rs","2 Reis",25],["1crn","1 Crônicas",29],["2crn","2 Crônicas",36],["esd","Esdras",10],["nee","Neemias",13],["est","Ester",10],["jo","Jó",42],["sal","Salmos",150],["prov","Provérbios",31],["ecl","Eclesiastes",12],["cant","Cantares",8],["isa","Isaías",66],["jer","Jeremias",52],["lam","Lamentações",5],["eze","Ezequiel",48],["dan","Daniel",12],["ose","Oseias",14],["joel","Joel",3],["amos","Amós",9],["oba","Obadias",1],["jon","Jonas",4],["miq","Miqueias",7],["naum","Naum",3],["hab","Habacuque",3],["sof","Sofonias",3],["ageu","Ageu",2],["zac","Zacarias",14],["mal","Malaquias",4],["mat","Mateus",28],["mar","Marcos",16],["luc","Lucas",24],["joao","João",21],["atos","Atos",28],["rom","Romanos",16],["1cor","1 Coríntios",16],["2cor","2 Coríntios",13],["gal","Gálatas",6],["efes","Efésios",6],["fil","Filipenses",4],["col","Colossenses",4],["1tes","1 Tessalonicenses",5],["2tes","2 Tessalonicenses",3],["1tim","1 Timóteo",6],["2tim","2 Timóteo",4],["tito","Tito",3],["flm","Filemom",1],["heb","Hebreus",13],["tiag","Tiago",5],["1ped","1 Pedro",5],["2ped","2 Pedro",3],["1joao","1 João",5],["2joao","2 João",1],["3joao","3 João",1],["jud","Judas",1],["apo","Apocalipse",22]];
 V.biblia=()=>{const a=S.arg?String(S.arg).split('.'):[];
- if(!a.length){const g=(l)=>`<div class="books">${l.map(b=>`<button data-go="biblia" data-arg="${b[0]}">${b[1]}</button>`).join('')}</div>`;return head('Bíblia','Bíblia Livre · 66 livros')+`<h2 style="margin-top:0">Antigo Testamento</h2>${g(BOOKS.slice(0,39))}<h2>Novo Testamento</h2>${g(BOOKS.slice(39))}<div class="note">Bíblia Livre (BLIVRE), © Diego Santos, Mario Sérgio e Marco Teles. Licença Creative Commons Atribuição 3.0 Brasil.</div>`}
+ if(!a.length){const g=(l)=>`<div class="books">${l.map(b=>`<button data-go="biblia" data-arg="${b[0]}">${b[1]}</button>`).join('')}</div>`;return head('Bíblia','66 livros')+barraB('')+`<h2 style="margin-top:0">Antigo Testamento</h2>${g(BOOKS.slice(0,39))}<h2>Novo Testamento</h2>${g(BOOKS.slice(39))}<div class="note">${ver().lic}</div>`}
  const b=BOOKS.find(x=>x[0]===a[0]);
- if(a.length===1)return head(b[1],'Escolha o capítulo','biblia')+`<div class="nums">${Array.from({length:b[2]},(_,i)=>`<button data-go="biblia" data-arg="${b[0]}.${i+1}">${i+1}</button>`).join('')}</div>`;
+ if(a.length===1)return head(b[1],'Escolha o capítulo','biblia')+barraB('')+`<div class="nums">${Array.from({length:b[2]},(_,i)=>`<button data-go="biblia" data-arg="${b[0]}.${i+1}">${i+1}</button>`).join('')}</div>`;
  const c=+a[1];
- return head(`${b[1]} ${c}`,'Bíblia Livre',`biblia" data-arg="${b[0]}`,`<div class="row"><button class="btn sm o" data-act="font" data-arg="-1" aria-label="Diminuir letra">A−</button><button class="btn sm o" data-act="font" data-arg="1" aria-label="Aumentar letra">A+</button></div>`)+`<div class="verse" id="texto" data-book="${b[0]}" data-ch="${c}" style="--fs:${S.fs}px">Carregando…</div><div class="row cta" style="max-width:720px">${c>1?`<button class="btn o" data-go="biblia" data-arg="${b[0]}.${c-1}">Anterior</button>`:''}${c<b[2]?`<button class="btn" data-go="biblia" data-arg="${b[0]}.${c+1}">Próximo</button>`:''}</div>`};
+ return barraB(`<button data-go="biblia" aria-label="Escolher livro e capítulo">${b[1]} ${c}</button>`,`<button class="ico" data-act="font" data-arg="-1" aria-label="Diminuir letra">A−</button><button class="ico" data-act="font" data-arg="1" aria-label="Aumentar letra">A+</button>`)+`<h1 style="margin-bottom:14px">${b[1]} ${c}</h1><div class="verse" id="texto" data-book="${b[0]}" data-ch="${c}" style="--fs:${S.fs}px">Carregando…</div><div id="sel" role="region" aria-label="Versículos selecionados"></div><div class="row cta" style="max-width:720px">${c>1?`<button class="btn o" data-go="biblia" data-arg="${b[0]}.${c-1}">Anterior</button>`:''}${c<b[2]?`<button class="btn" data-go="biblia" data-arg="${b[0]}.${c+1}">Próximo</button>`:''}</div><div class="note">Toque nos versículos para copiar ou guardar nas suas notas.<br>${ver().lic}</div>`};
 const cache={};
-async function loadBible(){const el=document.getElementById('texto');if(!el)return;const {book,ch}=el.dataset;try{if(!cache[book]){const part=BOOKS.findIndex(x=>x[0]===book)<39?'antigo':'novo';for(const [k,v] of await (await fetch(`biblia/${part}.json`)).json())cache[k]=v}if(!el.isConnected)return;el.innerHTML=cache[book][ch-1].map(v=>`<p><sup>${v[0]}</sup>${esc(v[1])}</p>`).join('')}catch(e){el.textContent='Não foi possível carregar este capítulo.'}}
+/* ---------- Bíblia: versões, notas e o que fica guardado neste aparelho ---------- */
+const VERS=[
+ {id:'blivre',sg:'BLIVRE',dono:'Licença livre',n:'Bíblia Livre',d:'Base Almeida, português atual',mb:'4 MB',lic:'Bíblia Livre (BLIVRE), © Diego Santos, Mario Sérgio e Marco Teles. Licença Creative Commons Atribuição 3.0 Brasil.'},
+ {id:'onbv',sg:'ONBV',dono:'Biblica',n:'Biblica® Open Nova Bíblia Viva',d:'Linguagem de hoje, fácil de ler',mb:'5 MB',lic:'Biblica® Open Nova Bíblia Viva™, © 2007, 2010 Biblica, Inc. Licença Creative Commons Atribuição-CompartilhaIgual 4.0. “Biblica” é marca registrada de Biblica, Inc. Convertida para o app sem as notas de rodapé.'},
+ {id:'arc1911',sg:'ARC 1911',dono:'Domínio público',n:'Almeida Revista e Corrigida, 1911',d:'Português antigo, com a grafia da época',mb:'4 MB',lic:'Almeida Revista e Corrigida, Lisboa, 1911. Domínio público.'}];
+const GK='formosa.biblia',CB='formosa-biblia-1';
+let G={v:'blivre',notas:[]};
+try{const g=JSON.parse(localStorage.getItem(GK));if(g&&Array.isArray(g.notas))G=Object.assign(G,g)}catch(e){}
+if(!VERS.some(v=>v.id===G.v))G.v='blivre';
+const guarda=()=>{try{localStorage.setItem(GK,JSON.stringify(G));return true}catch(e){return false}};
+const ver=()=>VERS.find(v=>v.id===G.v);
+const arqs=v=>['antigo','novo'].map(p=>`biblia/${v==='blivre'?'':v+'-'}${p}.json`);
+const baixadas=new Set();let baixando=null,rolar=null;
+async function confereBaixadas(){try{const c=await caches.open(CB);for(const v of VERS){const r=await Promise.all(arqs(v.id).map(a=>c.match(a)));r.every(Boolean)?baixadas.add(v.id):baixadas.delete(v.id)}}catch(e){}}
+async function pegaArq(a){try{const r=await (await caches.open(CB)).match(a);if(r)return r.json()}catch(e){}const r=await fetch(a);if(!r.ok)throw Error(r.status);return r.json()}
+async function baixa(v){if(baixando)return;baixando=v;painel();try{const c=await caches.open(CB);await c.addAll(arqs(v));baixadas.add(v);toast(VERS.find(x=>x.id===v).sg+' baixada neste aparelho')}catch(e){toast('Não deu para baixar aqui. Confira a internet e o espaço do aparelho')}baixando=null;painel()}
+async function apagaVer(v){try{const c=await caches.open(CB);await Promise.all(arqs(v).map(a=>c.delete(a)))}catch(e){}baixadas.delete(v);painel()}
+confereBaixadas();
+
+const nomeLivro=b=>BOOKS.find(x=>x[0]===b)[1];
+const faixaV=l=>{const r=[];l.slice().sort((a,b)=>a-b).forEach(n=>{const u=r[r.length-1];u&&u[1]===n-1?u[1]=n:r.push([n,n])});return r.map(x=>x[0]===x[1]?x[0]:x[0]+'-'+x[1]).join(', ')};
+const refN=n=>n.b?`${nomeLivro(n.b)} ${n.c}:${faixaV(n.vs)}`:'Anotação';
+let vs=[];
+const refAtual=()=>{const el=$('texto');return{b:el.dataset.book,c:+el.dataset.ch}};
+const textoSel=()=>{const {b,c}=refAtual();return cache[G.v+b][c-1].filter(v=>vs.includes(v[0])).map(v=>vs.length>1?v[0]+' '+v[1]:v[1]).join(' ')};
+function marcaVersos(){const el=$('texto'),s=$('sel');if(!el||!s)return;const {b,c}=refAtual();
+ el.querySelectorAll('[data-act=verso]').forEach(p=>{const n=+p.dataset.arg,on=vs.includes(n);p.classList.toggle('on',on);p.setAttribute('aria-pressed',on);const t=G.notas.some(x=>x.b===b&&x.c===c&&x.vs.includes(n)),m=p.querySelector('.nt');if(t&&!m)p.insertAdjacentHTML('beforeend','<span class="nt">nota</span>');if(!t&&m)m.remove()});
+ s.className=vs.length?'on':'';s.innerHTML=vs.length?`<div class="tt"><span>${nomeLivro(b)} ${c}:${faixaV(vs)}</span><button data-act="limpaSel" aria-label="Limpar seleção">${XIS}</button></div><div class="ac"><button data-act="novaNota">Adicionar às notas</button><button data-act="copiaSel">Copiar</button>${navigator.share?'<button data-act="mandaSel">Compartilhar</button>':''}</div>`:''}
+const XIS='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const citaSel=()=>{const {b,c}=refAtual();return `${textoSel()}\n${nomeLivro(b)} ${c}:${faixaV(vs)} (${ver().sg})`};
+function copia(t,ok){const sim=()=>toast(ok),no=()=>{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();let r=false;try{r=document.execCommand('copy')}catch(e){}a.remove();toast(r?ok:'Não deu para copiar. Selecione o texto')};navigator.clipboard?navigator.clipboard.writeText(t).then(sim,no):no()}
+const compartilha=t=>navigator.share({text:t}).catch(()=>{});
+let P=null,Pfoco=null;
+function abre(p){if(!P)Pfoco=document.activeElement;P=p;painel()}
+function fecha(){P=null;painel();if(Pfoco&&Pfoco.isConnected)Pfoco.focus({preventScroll:true})}
+function painel(){const el=$('painel'),era=el.classList.contains('on');if(!P){el.className='';el.innerHTML='';return}
+ let t,h;
+ if(P.t==='versoes'){t='Versões da Bíblia';h=VERS.map(v=>`<div class="vers ${G.v===v.id?'on':''}"><button class="es" data-act="usaVer" data-arg="${v.id}" aria-pressed="${G.v===v.id}"><span class="sg">${v.sg}</span><span><small>${v.dono}</small><b>${v.n}</b><small>${v.d}</small></span></button><div class="bx">${baixando===v.id?'<span class="pill wa">Baixando…</span>':baixadas.has(v.id)?`<span class="pill ok">Baixada</span><button class="btn sm o" data-act="apagaVer" data-arg="${v.id}" aria-label="Apagar ${v.sg} do aparelho">Apagar</button>`:`<button class="btn sm o" data-act="baixaVer" data-arg="${v.id}" aria-label="Baixar ${v.sg}">${ic('down',17)}Baixar · ${v.mb}</button>`}</div></div>`).join('')+'<div class="note">Toque na versão para ler pela internet. Baixe para ler também sem conexão.</div>'}
+ else{const n=P.id?G.notas.find(x=>x.id===P.id):P.n;t=P.id?'Editar nota':'Nova nota';h=`${n.txt?`<b>${esc(refN(n))}</b><div class="sub" style="margin-bottom:8px">${esc(n.v)}</div><div class="cit">${esc(n.txt)}</div>`:''}<form data-form="nota"><label class="f"><span>${n.txt?'O que Deus falou com você? (opcional)':'Sua anotação'}</span><textarea id="nt-t" rows="5" style="font-size:16px">${esc(n.nota||'')}</textarea></label><button class="btn">Salvar nota</button></form>`}
+ const top=el.querySelector('.fl')?.scrollTop||0;
+ el.className='on';el.innerHTML=`<button class="fundo" data-act="fechaPainel" tabindex="-1" aria-label="Fechar"></button><div class="fl" role="dialog" aria-modal="true" aria-label="${t}"><div class="cab"><h2>${t}</h2><button data-act="fechaPainel" aria-label="Fechar">${XIS}</button></div>${h}</div>`;
+ era?el.querySelector('.fl').scrollTop=top:el.querySelector('.cab button').focus({preventScroll:true})}
+const barraB=(esq,dir='')=>`<div class="bbar"><div class="duo2">${esq}<button data-act="versoes" aria-haspopup="dialog" aria-label="Versão da Bíblia: ${ver().n}">${ver().sg}</button></div>${dir}<button class="btn sm o" style="min-height:44px" data-go="notas">Notas${G.notas.length?` (${G.notas.length})`:''}</button></div>`;
+V.notas=()=>head('Minhas notas','Só você vê','biblia',`<button class="btn sm" style="min-height:44px" data-act="notaLivre">${ic('plus',18)}Nova</button>`)+`<div class="form stack">${G.notas.map(n=>`<div class="card nota"><b>${esc(refN(n))}</b><div class="sub">${n.txt?esc(n.v)+' · ':''}${dmy(new Date(n.em))}</div>${n.txt?`<div class="cit" style="margin:10px 0 0">${esc(n.txt)}</div>`:''}${n.nota?`<p>${esc(n.nota)}</p>`:''}<div class="row">${n.b?`<button class="btn sm o" data-go="biblia" data-arg="${n.b}.${n.c}">Abrir</button>`:''}<button class="btn sm o" data-act="editaNota" data-arg="${n.id}">Editar</button><button class="btn sm o" data-act="copiaNota" data-arg="${n.id}">Copiar</button><button class="btn sm o" style="color:var(--no)" data-act="apagaNota" data-arg="${n.id}">${S.apNota===n.id?'Confirmar':'Apagar'}</button></div></div>`).join('')||'<div class="empty">Nenhuma nota ainda. Na Bíblia, toque em um ou mais versículos e escolha “Adicionar às notas”.</div>'}<div class="note">As notas ficam guardadas só neste aparelho. Com o login de verdade, vão acompanhar você em qualquer celular.</div></div>`;
+
+/* ---------- Google Agenda ---------- */
+const ENDERECO='Comunidade Evangélica Formosa, Rua Solimões, 35, Jardinópolis, Belo Horizonte';
+function gLink(e){const c=s=>s.replace(/-/g,''),[h,m]=e.time.split(':').map(Number),f=h+2,fim=(f>23?somaDia(e.date,1):e.date);
+ const q={action:'TEMPLATE',text:e.gab?'Atendimento':e.t+' · Formosa',dates:`${c(e.date)}T${dd2(h)}${dd2(m)}00/${c(fim)}T${dd2(f%24)}${dd2(m)}00`,ctz:'America/Sao_Paulo',location:e.l==='Templo'?ENDERECO:e.l||''};
+ if(e.desc&&!e.gab)q.details=e.desc;
+ if(e.rep)q.recur=`RRULE:FREQ=WEEKLY;INTERVAL=${e.rep/7}${e.ate?';UNTIL='+c(e.ate)+'T235959Z':''}`;
+ return 'https://calendar.google.com/calendar/render?'+Object.entries(q).map(x=>x[0]+'='+encodeURIComponent(x[1])).join('&')}
+const gBotao=(e,t,k='')=>`<a ${k} href="${esc(gLink(e))}" target="_blank" rel="noopener">${ic('cal',19)}<span>${esc(t)}</span></a>`;
+async function loadBible(){const el=document.getElementById('texto');if(!el)return;const {book,ch}=el.dataset,k=G.v;try{if(!cache[k+book]){const part=BOOKS.findIndex(x=>x[0]===book)<39?0:1;for(const [l,v] of await pegaArq(arqs(k)[part]))cache[k+l]=v}if(!el.isConnected)return;el.innerHTML=cache[k+book][ch-1].map(v=>v[0]?`<p data-act="verso" data-arg="${v[0]}" role="button" tabindex="0" aria-pressed="false"><sup>${v[0]}</sup>${esc(v[1])}</p>`:`<p class="tit">${esc(v[1])}</p>`).join('');marcaVersos();if(rolar){el.querySelector(`[data-arg="${rolar}"]`)?.scrollIntoView({block:'start'});rolar=null}}catch(e){if(el.isConnected)el.innerHTML='<div class="empty">Não foi possível carregar. Sem internet, abra uma versão que você já baixou.</div>'}}
 
 V.celulas=()=>{const ruas=['M-10 60L400 20','M-10 150C90 120 200 200 400 140','M70 -10L130 240','M250 -10L220 240','M320 -10L390 240','M-10 210L400 215'].map((d,i)=>`<path d="${d}" stroke="#2C2438" stroke-width="${7+i%3*3}" fill="none"/>`).join('');
 return head('Células perto de mim','Encontros em casas',S.perfil==='publico'?'inicio':null)+`<div class="split"><div><svg viewBox="0 0 390 230" role="img" aria-label="Mapa ilustrativo" style="width:100%;border-radius:18px;background:#14101B;display:block">${ruas}<circle cx="190" cy="125" r="24" fill="#5BD6A0" opacity=".2"/><circle cx="190" cy="125" r="8" fill="#5BD6A0"/>${[[105,72],[262,112],[320,182]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="10" fill="#B978FF" stroke="#fff" stroke-width="2.5"/>`).join('')}</svg><div class="note">Mapa ilustrativo.</div></div><div class="stack">${[['Célula Jardinópolis','Terça, 20h'],['Célula Vista Alegre','Quinta, 20h'],['Célula Nova Cintra','Segunda, 20h']].map(c=>item({i:'home',t:c[0],s:c[1]+' · bairro de exemplo',act:'toast',arg:'No app de verdade, o líder recebe seu contato e envia o endereço',r:'<span class="pill">Quero ir</span>'})).join('')}<div class="note">O endereço completo é enviado pelo líder depois do seu contato.</div></div></div>`};
@@ -529,7 +633,7 @@ V.presenca=()=>{let r=30,c='';const N=25,rnd=()=>(r=(r*16807)%2147483647)/214748
 return head('Presença','Culto de domingo, 18h','inicio')+`<div class="form" style="max-width:420px"><div style="background:#fff;border-radius:26px;padding:26px;text-align:center;color:#14091F"><svg viewBox="0 0 ${N} ${N}" style="width:100%;max-width:240px" fill="#14091F" role="img" aria-label="QR Code ilustrativo">${c}</svg><div style="font-weight:600;font-size:13px;margin-top:12px">Mostre na recepção</div></div><div class="cta">${S.checked?`<div class="item"><span class="ib" style="color:var(--ok)">${ic('check')}</span><span class="tx"><b>Presença registrada</b><small>Obrigado por vir!</small></span></div>`:`<button class="btn" data-act="checkin">${ic('qr',20)}Registrar minha presença</button>`}</div></div>`};
 V.oracao=()=>head('Pedido de oração','Só a liderança pastoral lê','inicio')+`<form class="form" data-form="oracao"><label class="f"><span>Como podemos orar por você?</span><textarea id="o-txt" required></textarea></label><button class="btn">Enviar pedido</button></form>`;
 V.contribuir=()=>head('Contribuir','Dízimos e ofertas','inicio')+`<div class="form stack">${item({i:'money',t:'Pix',s:'[chave Pix oficial da igreja]'})}${item({i:'doc',t:'Transferência',s:'[dados bancários oficiais da igreja]'})}<div class="note">Demonstração: não há chave nem conta real aqui.</div></div>`;
-V.mais=()=>{const extra=NAV[S.perfil].slice(4);const comuns=[['celulas','group','Células perto de mim'],['aovivo','video','Ao vivo'],['oracao','heart','Pedido de oração'],['contribuir','gift','Contribuir'],['conteudos','play','Conteúdos'],['estudos','book','Estudos'],['agenda','cal','Agenda']];
+V.mais=()=>{const extra=NAV[S.perfil].slice(4);const comuns=[['notas','doc','Minhas notas'],['celulas','group','Células perto de mim'],['aovivo','video','Ao vivo'],['oracao','heart','Pedido de oração'],['contribuir','gift','Contribuir'],['conteudos','play','Conteúdos'],['estudos','book','Estudos'],['agenda','cal','Agenda']];
 const vistos=new Set(NAV[S.perfil].slice(0,4).map(n=>n[0]));const l=[...extra,...comuns].filter(n=>!vistos.has(n[0])&&vistos.add(n[0]));
 return head('Mais',PERFIS[S.perfil])+`<div class="tiles">${l.map(n=>tile(n[0],n[1],n[2],'')).join('')}</div><div class="form cta stack">${S.perfil!=='publico'?`<button class="btn o" data-go="pedir">${S.perfil==='adm'?'Eventos da igreja':'Pedir uma data na agenda'}</button>`:''}<button class="btn o" data-act="perfil" data-arg="publico">${S.perfil==='publico'?'Voltar ao início':'Sair da conta'}</button>${S.perfil==='publico'?'<button class="btn" data-go="entrar">Entrar</button>':''}</div>`};
 
@@ -581,7 +685,7 @@ V.ministerios=()=>!eu()?V.escalas():head('Meus ministérios','Você pode partici
 V.escala=()=>{const [i,fi]=String(S.arg).split('.'),e=escId(i),f=e&&minDe(e).funcs.find(x=>x.id===fi);if(!f)return V.escalas();const M=minDe(e),meu=gente(e,fi).find(p=>p.n===eu()),eq=S.esc.aba==='equipe';
  return head(esc(e.t),'Escala: '+e.min,rotaMinha())+`<div class="form">${faixa(e,'Você está na escala',`<div class="fn"><span>Sua função</span><b>${esc(f.n)}</b></div>`)}<div class="chips" role="group" aria-label="O que mostrar"><button data-act="escAba" data-arg="equipe" class="${eq?'on':''}" aria-pressed="${eq}">Equipe</button><button data-act="escAba" data-arg="lista" class="${eq?'':'on'}" aria-pressed="${!eq}">${M.l}</button></div>
 <div class="lst">${eq?M.funcs.map(x=>`<div><span class="fu">${esc(x.n)}</span><span class="pe">${gente(e,x.id).filter(p=>p.st!=='n').map(p=>esc(nomeP(p.n))).join(', ')||'<span style="color:var(--m);font-weight:400">a definir</span>'}</span></div>`).join(''):e.itens.map((x,n)=>`<div><span class="fu">${n+1}</span><span class="pe">${esc(x)}</span></div>`).join('')||'<div>O líder ainda não preencheu.</div>'}</div>
-${meu&&meu.st==='s'?`<button class="btn o cta" data-act="escNao" data-arg="${e.id}.${fi}">Não vou conseguir ir</button>`:''}</div>`};
+${meu&&meu.st==='s'?`<div class="cta">${escNaAgenda().filter(x=>x.escala===S.arg).map(x=>gBotao(x,(x.s==='Ensaio'?'Ensaio':'Culto')+' no Google Agenda','class="gcal"')).join('')}</div><button class="btn o cta" data-act="escNao" data-arg="${e.id}.${fi}">Não vou conseguir ir</button>`:''}</div>`};
 
 function quadroMes(){selMin();const X=S.esc,M=X.min[X.sel],y=Math.floor(X.mes/12),m=X.mes%12,E=etapaDo(m),l=doMes(X.sel,X.mes),mes=`${y}-${dd2(m+1)}`;
  const cont=M.equipe.map(p=>[p.n,vezes(X.sel,p.n,mes)]).sort((a,b)=>b[1]-a[1]),mx=Math.max(1,...cont.map(c=>c[1]));
@@ -660,7 +764,8 @@ function homeAdm(){return head('Visão geral','Administração',null,`<button cl
 V.aprovacoes=()=>{const bt=(a,i,st)=>st?`<span class="pill ${st==='Aprovado'?'ok':'no'}">${st}</span>`:`<span class="row"><button class="btn sm ok" data-act="${a}Sim" data-arg="${i}">Aprovar</button><button class="btn sm o" data-act="${a}Nao" data-arg="${i}">Recusar</button></span>`;
 const row=(t,s,b)=>`<div class="card"><b>${t}</b><div class="sub" style="margin-bottom:12px">${s}</div>${b}</div>`;
 return head('Aprovações','Somente administradores')+`<div class="split" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))"><div><h2>Pedidos de data</h2><div class="stack">${S.requests.map((q,i)=>row(esc(q.t),`${dmy(toDate(q.date))} · ${esc(q.time)} · ${esc(q.l)} · pedido por ${esc(q.por)}${q.st==='Aguardando'&&igreja(toDate(q.date)).length?' · <span style="color:var(--wa)">há outro evento no dia</span>':''}`,(q.st==='Aguardando'?pubEv('q.'+i,q.v):q.st==='Aprovado'?`<div class="sub" style="margin:0 0 10px">Aparece para: ${nomesV(q.v)}</div>`:'')+bt('data',i,q.st==='Aguardando'?'':q.st))).join('')}</div></div><div><h2>Pedidos de acesso</h2><div class="stack">${S.access.map((a,i)=>row(esc(a.n),'Quer acesso de '+a.q+(a.min?' · '+a.min:''),(a.q==='líder de ministério'&&!a.st?`<label class="f"><span>Qual ministério vai liderar?</span><select id="ac-${i}"><option value="">Escolha o ministério</option>${Object.keys(S.esc.min).map(m=>`<option>${m}</option>`).join('')}</select></label>`:'')+bt('acesso',i,a.st))).join('')}</div></div></div>`};
-V.gestao=()=>head('Conteúdos','Você decide quem vê cada item')+`<div class="split"><div class="stack">${S.content.map((c,i)=>`<div class="card"><b>${esc(c.t)}</b> <span class="pill">${c.tipo}</span><div class="vis" role="group" aria-label="Quem vê">${[['todos','Todos'],['membros','Membros'],['lideres','Líderes'],['adm','Só adm']].map(v=>`<button data-act="vis" data-arg="${i}.${v[0]}" class="${c.v===v[0]?'on':''}">${v[1]}</button>`).join('')}</div></div>`).join('')}</div><form class="card" data-form="publicar"><b>Publicar conteúdo</b><div style="height:12px"></div>${field('Título','k-t')}<label class="f"><span>Tipo</span><select id="k-tipo"><option>Apostila</option><option>Vídeo</option></select></label><button class="btn">Publicar</button><div class="note">Entra como “Só adm” até você liberar.</div></form></div>`;
+V.gestao=()=>{if(S.perfil!=='adm')return V.inicio();const n=S.content.filter(espera).length,f=S.gf||'Todos',l=S.content.map((c,i)=>[c,i]).filter(([c])=>f==='Todos'||espera(c)===(f==='Aguardando'));
+return head('Estudos e conteúdos','Tudo entra aqui primeiro. Você decide para quem aparece',null,`<button class="btn sm" style="min-height:44px;flex:none" data-act="irEnviar">${ic('plus',18)}Enviar</button>`)+`<div class="chips" role="group" aria-label="Mostrar">${['Todos','Aguardando','Liberados'].map(x=>`<button data-act="gFiltro" data-arg="${x}" class="${f===x?'on':''}" aria-pressed="${f===x}">${x}${x==='Aguardando'&&n?` (${n})`:''}</button>`).join('')}</div><div class="split"><div class="stack">${l.map(([c,i])=>`<div class="card"><div class="row" style="align-items:flex-start;gap:14px"><span class="capa" style="background-image:${capaDe(c)}"></span><div style="min-width:0"><b>${esc(c.t)}</b><div class="sub">${esc(c.tipo)}${c.autor?' · '+esc(c.autor):''}</div>${c.arq?`<div class="sub" style="overflow-wrap:anywhere">${esc(c.arq)}</div>`:''}<div style="margin-top:8px"><span class="pill ${espera(c)?'wa':'ok'}" data-sit>${espera(c)?'Aguardando liberação':'Liberado'}</span></div></div></div>${pubEv('c.'+i,c.v).replace(/<span>([^<]+)<\/span>/g,(m,t)=>`<span>${(PUBC[PUB.findIndex(p=>p[1]===t)]||[,t])[1]}</span>`)}</div>`).join('')||'<div class="empty">Nada por aqui.</div>'}</div><form class="card" data-form="publicar"><b>Enviar estudo</b><div style="height:12px"></div>${field('Título','k-t')}${field('Autor','k-a','text','Quem escreveu')}<label class="f"><span>Tipo</span><select id="k-tipo"><option>Livro</option><option>Apostila</option><option>Estudo</option><option>Vídeo</option></select></label><label class="f"><span>Capa (foto)</span><input id="k-capa" type="file" accept="image/*"></label><label class="f"><span>Arquivo em PDF</span><input id="k-arq" type="file" accept="application/pdf"></label><button class="btn">Enviar para os estudos</button><div class="note">Entra guardado, só o adm vê, até você escolher para quem aparece. Na demonstração, a capa e o arquivo somem ao fechar o app.</div></form></div>`};
 V.config=()=>head('Ajustes','Somente administradores')+`<form class="form card" data-form="config">${field('Avisar o líder após quantos dias sem vir','a-1','number','',S.dias1)}${field('Avisar o pastor após quantos dias','a-2','number','',S.dias2)}<button class="btn">Salvar</button><div class="note">Proposta a confirmar: anotações pastorais e assuntos de gabinete não aparecem para o administrador.</div></form>`;
 
 /* ---------- render e ações ---------- */
@@ -668,7 +773,7 @@ const $=id=>document.getElementById(id);
 let last='';
 function render(){
  const nav=NAV[S.perfil];const cur=S.route;
- const ativo={ler:'estudos',pessoa:'pessoas',esboco:'inicio',pedir:'agenda',evento:'agenda',escala:'escalas',ministerios:'escalas',novaEscala:'escalas',montar:'escalas',escolher:'escalas',resumo:'escalas',funcoes:'escalas',minhasEscalas:'escalas',lideres:'escalas'}[cur]||cur;
+ const ativo={ler:'estudos',pessoa:'pessoas',esboco:'inicio',pedir:'agenda',evento:'agenda',escala:'escalas',ministerios:'escalas',novaEscala:'escalas',montar:'escalas',escolher:'escalas',resumo:'escalas',funcoes:'escalas',minhasEscalas:'escalas',lideres:'escalas',notas:'biblia'}[cur]||cur;
  const fora=!nav.slice(0,4).some(n=>n[0]===ativo)&&!['inicio','entrar','cadastro'].includes(ativo);
  const b=n=>n==='aprovacoes'&&pend()?`<span class="badge">${pend()}</span>`:n==='escalas'&&pendMinhas()?`<span class="badge">${pendMinhas()}</span>`:'';
  $('nav').innerHTML=`<div class="brand"><img class="s" src="img/marca.png" alt="Formosa"><img class="n" src="img/nome.png" alt=""></div>`+nav.map((n,i)=>`<button data-go="${n[0]}" class="${n[0]===ativo?'on':''} ${i>3?'extra':''}" ${n[0]===ativo?'aria-current="page"':''}>${ic(n[1],23)}<span>${n[2]}</span>${b(n[0])}</button>`).join('')+`<button data-go="mais" class="mais ${cur==='mais'||fora?'on':''}">${ic('menu',23)}<span>Mais</span></button><button data-go="mais" class="extra ${cur==='mais'?'on':''}">${ic('menu',23)}<span>Mais</span></button><img class="selo" src="img/selo30.png" alt="30 anos">`;
@@ -676,9 +781,9 @@ function render(){
  $('perfil').value=S.perfil;
  const key=S.perfil+cur+S.arg;if(key!==last){$('main').scrollTop=0;last=key}
  const E=etapaDo(S.mes%12);$('app').style.cssText=cur==='agenda'?etVars(E)+';--a:'+E.claro:'';
- folha();tick();loadBible();conflito();
+ folha();painel();tick();loadBible();conflito();
 }
-function go(route,arg){if(route!=='pedir')S.pedeData=null;S.dia=null;S.esc.apaga=null;S.route=route;S.arg=arg===''||arg===undefined?null:arg;render()}
+function go(route,arg){if(route!=='pedir')S.pedeData=null;S.dia=null;S.esc.apaga=null;S.apNota=null;P=null;vs=[];S.route=route;S.arg=arg===''||arg===undefined?null:arg;render()}
 function perfil(p){const ag=S.route==='agenda';S.perfil=p;S.agf='Tudo';go(ag?'agenda':'inicio')}
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',2600)}
 const acha=(a,n=eu())=>{const [i,f]=String(a).split('.'),e=escId(i);return e&&gente(e,f).find(p=>p.n===n)};
@@ -701,7 +806,17 @@ const A={
  euSaio:a=>{const [i,f]=a.split('.'),e=escId(i);e.f[f]=gente(e,f).filter(p=>p.n!==eu());toast('Você saiu desta função')},
  tiraLider:a=>{const [m,n]=a.split('|');S.esc.lideres[m]=S.esc.lideres[m].filter(x=>x!==n);toast(nomeP(n)+' não lidera mais: '+m)},
  perfil:a=>perfil(a),toast:a=>toast(a),filtro:a=>{S.filtro=a},mat:a=>{S.mat=a},
- font:a=>{S.fs=Math.min(26,Math.max(14,S.fs+2*a))},
+ font:a=>{S.fs=Math.min(26,Math.max(14,S.fs+2*a));$('texto').style.setProperty('--fs',S.fs+'px');return 'fica'},
+ verso:a=>{if(String(getSelection())&&!getSelection().isCollapsed)return 'fica';const n=+a;vs=vs.includes(n)?vs.filter(x=>x!==n):[...vs,n];marcaVersos();return 'fica'},
+ limpaSel:()=>{vs=[];marcaVersos();return 'fica'},
+ copiaSel:()=>{copia(citaSel(),'Versículo copiado');return 'fica'},mandaSel:()=>{compartilha(citaSel());return 'fica'},
+ versoes:()=>{abre({t:'versoes'});confereBaixadas().then(()=>P&&P.t==='versoes'&&painel());return 'fica'},fechaPainel:()=>{fecha();return 'fica'},
+ usaVer:a=>{const y=$('main').getBoundingClientRect().top;rolar=S.route==='biblia'&&$('texto')&&$('main').scrollTop>150?[...document.querySelectorAll('[data-act=verso]')].find(p=>p.getBoundingClientRect().bottom>y+20)?.dataset.arg:null;G.v=a;guarda();P=null;vs=[]},
+ baixaVer:a=>{baixa(a);return 'fica'},apagaVer:a=>{apagaVer(a);return 'fica'},
+ novaNota:()=>{const {b,c}=refAtual();abre({t:'nota',n:{b,c,vs:vs.slice().sort((x,y)=>x-y),v:ver().sg,txt:textoSel()}});return 'fica'},
+ notaLivre:()=>{abre({t:'nota',n:{vs:[]}});return 'fica'},editaNota:a=>{abre({t:'nota',id:+a});return 'fica'},
+ copiaNota:a=>{const n=G.notas.find(x=>x.id==a);copia([n.txt&&`${n.txt}\n${refN(n)} (${n.v})`,n.nota].filter(Boolean).join('\n\n'),'Nota copiada');return 'fica'},
+ apagaNota:a=>{if(S.apNota!==+a){S.apNota=+a;return}G.notas=G.notas.filter(x=>x.id!=a);S.apNota=null;guarda();toast('Nota apagada')},
  checkin:()=>{S.checked=true;toast('Presença registrada')},
  presente:a=>{const p=S.people[a];p.presente=!p.presente},
  salvarChamada:()=>{S.people.forEach(p=>{if(p.presente)p.dias=0});toast('Chamada salva')},
@@ -709,7 +824,7 @@ const A={
  humor:a=>{keepReport();S.report.humor=a},
  dia:a=>{S.dia=S.sel=a;const d=toDate(a);if(S.route==='agenda')S.mes=d.getFullYear()*12+d.getMonth()},fechaDia:()=>{S.dia=null},
  mesAnda:a=>{S.mes+=+a;S.sel=null},agf:a=>{S.agf=a},
- lembrar:()=>{const k=S.perfil+S.dia;S.lem[k]=!S.lem[k];toast(S.lem[k]?'Lembrete ligado (demonstração)':'Lembrete desligado')},
+ lembrar:()=>{const k=S.perfil+S.dia;S.lem[k]=!S.lem[k];toast(S.lem[k]?'Lembrete ligado. Escolha abaixo o Google Agenda':'Lembrete desligado')},
  tiraEvento:i=>{S.events.splice(+i,1);toast('Removido da agenda')},
  tiraMeu:i=>{S.meus[S.perfil].splice(+i,1);toast('Removido da sua agenda')},
  pedirDia:()=>{S.pedeData=S.dia;S.dia=null;S.route='pedir';S.arg=null},
@@ -720,11 +835,12 @@ const A={
  dataSim:i=>{const q=S.requests[i];q.st='Aprovado';S.events.push({t:q.t,date:q.date,time:q.time,l:q.l,v:q.v});toast('Aprovado. Aparece para: '+nomesV(q.v))},
  dataNao:i=>{S.requests[i].st='Recusado'},
  acessoSim:i=>{const a=S.access[i];if(a.q==='líder de ministério'){const m=val('ac-'+i);if(!m)return toast('Escolha o ministério que ele vai liderar');a.min=m;poeLider(m,a.n)}a.st='Aprovado';toast(a.min?a.n+' agora lidera: '+a.min:'Acesso liberado')},acessoNao:i=>{S.access[i].st='Recusado'},
- vis:a=>{const [i,v]=a.split('.');S.content[i].v=v}
+ irEnviar:()=>{$('k-t').scrollIntoView({block:'center'});$('k-t').focus({preventScroll:true});return 'fica'},gFiltro:a=>{S.gf=a}
 };
 function keepReport(){if(!$('r-tema'))return;S.report.tema=$('r-tema').value;S.report.texto=$('r-texto').value;S.report.apoio=$('r-apoio').checked}
 const val=id=>$(id).value.trim();
 const F={
+ nota:()=>{const t=val('nt-t');if(P.id)G.notas.find(x=>x.id===P.id).nota=t;else{if(!P.n.txt&&!t)return toast('Escreva a sua anotação');G.notas.unshift({...P.n,nota:t,id:Date.now(),em:Date.now()})}const ok=guarda();vs=[];fecha();if(S.route==='notas')render();else{marcaVersos();const b=document.querySelector('.bbar [data-go=notas]');if(b)b.textContent=`Notas (${G.notas.length})`}toast(ok?'Salvo nas suas notas':'Este navegador não deixou guardar a nota')},
  indisp:()=>{const d=val('i-d');if(!d)return toast('Escolha um dia');const l=S.esc.indisp[eu()]=S.esc.indisp[eu()]||[];if(!l.includes(d))l.push(d);render();toast('O líder vai ver este aviso')},
  entrada:sub=>{const [r,k]=sub.split('.'),n=S.esc.sel,q=entradas(n)[k];if(r==='sim')S.esc.min[n].equipe.push({n:q,f:[val('en-'+k)]});S.esc.pede=S.esc.pede.filter(p=>!(p.m===n&&p.n===q));render();toast(r==='nao'?'Pedido recusado':'Agora faz parte de '+n)},
  novaEscala:()=>{const v=val('n-e');if(!v)return;const [date,time,l,...t]=v.split('|'),mn=S.esc.sel,e={id:S.esc.prox++,min:mn,date,time,t:t.join('|'),l,xh:horaExtra(S.esc.min[mn].x,time),f:{},itens:[]};S.esc.lista.push(e);const d=toDate(date);S.esc.mes=d.getFullYear()*12+d.getMonth();go('montar',e.id)},
@@ -745,20 +861,22 @@ const F={
  esboco:sub=>{const s=S.sermons[+S.arg||0];s.ideia=val('s-ideia');s.top=val('s-top');if(sub==='pronto')s.st='Pronta';else if(s.st==='Sem esboço')s.st='Em preparo';render();toast('Esboço salvo')},
  equipe:()=>{const n=val('e-n');if(!n)return toast('Escreva o nome');const q=S.esc.min[selMin()].equipe;if(q.some(p=>p.n===n))return toast('Esta pessoa já está na equipe');q.push({n,f:[val('e-f')]});render()},
  gabinete:()=>{const t=val('g-t'),d=val('g-d');if(!t||!d)return toast('Preencha o assunto e a data');S.gabinete.push({t,date:d,time:val('g-h')});render();toast('Atendimento marcado')},
- publicar:()=>{const t=val('k-t');if(!t)return toast('Escreva o título');S.content.push({id:S.content.length+1,t,tipo:val('k-tipo'),v:'adm',img:'palco',p:0});render()},
+ publicar:()=>{const t=val('k-t');if(!t)return toast('Escreva o título');const cp=$('k-capa').files[0],ar=$('k-arq').files[0];S.content.unshift({id:Math.max(...S.content.map(c=>c.id))+1,t,autor:val('k-a'),tipo:val('k-tipo'),v:['adm'],img:'palco',capa:cp?URL.createObjectURL(cp):'',arq:ar?ar.name:'',p:0});S.gf='Aguardando';render();$('main').scrollTop=0;toast('Recebido. Agora escolha para quem aparece')},
  config:()=>{S.dias1=+val('a-1')||14;S.dias2=+val('a-2')||30;render();toast('Ajustes salvos')}
 };
 $('app').addEventListener('click',e=>{const g=e.target.closest('[data-go]');const a=e.target.closest('[data-act]');
- if(a){A[a.dataset.act](a.dataset.arg);if(!['perfil','toast'].includes(a.dataset.act))render();return}
+ if(a){if(A[a.dataset.act](a.dataset.arg)!=='fica'&&!['perfil','toast'].includes(a.dataset.act))render();return}
  if(g)go(g.dataset.go,g.dataset.arg)});
 $('app').addEventListener('submit',e=>{e.preventDefault();F[e.target.dataset.form](e.submitter&&e.submitter.value)});
 $('app').addEventListener('change',e=>{if(e.target.id==='a-s'&&S.perfil==='lider'){const c=e.target.value==='Célula',l=$('a-l'),h=$('a-h');if(['Templo','Nas casas'].includes(l.value))l.value=c?'Nas casas':'Templo';if(['19:00',S.cel.hora].includes(h.value))h.value=c?S.cel.hora:'19:00'}
  const g=e.target.closest('[data-pub]');if(!g)return;const c=[...g.querySelectorAll('input')],x=e.target;
  if(x.checked&&['todos','adm'].includes(x.value))c.forEach(o=>{if(o!==x)o.checked=false});else if(x.checked)c.forEach(o=>{if(['todos','adm'].includes(o.value))o.checked=false});
  if(!c.some(o=>o.checked))x.checked=true;
- const [k,i]=g.dataset.pub.split('.');if(k==='q')S.requests[i].v=lePub(g);if(k==='e'){S.events[i].v=lePub(g);toast('Aparece para: '+nomesV(S.events[i].v))}});
+ const [k,i]=g.dataset.pub.split('.');if(k==='q')S.requests[i].v=lePub(g);if(k==='c'){const c=S.content[i];c.v=lePub(g);const p=g.parentNode.querySelector('[data-sit]');p.className='pill '+(espera(c)?'wa':'ok');p.textContent=espera(c)?'Aguardando liberação':'Liberado';toast(espera(c)?'Guardado, só o adm vê':'Aparece para: '+nomesC(c.v))}if(k==='e'){S.events[i].v=lePub(g);toast('Aparece para: '+nomesV(S.events[i].v))}});
 $('app').addEventListener('input',e=>{if(e.target.id==='d-d')conflito();if(e.target.id==='cel-h'){S.cel.hora=e.target.value||'20:00';const b=celBase();if(b)b.time=S.cel.hora}});
-addEventListener('keydown',e=>{if(!S.dia)return;if(e.key==='Escape'){S.dia=null;render()}else if(e.key==='Tab'){const f=[...$('folha').querySelectorAll('.fl button,.fl input,.fl select,.fl summary')].filter(x=>x.offsetParent);const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+addEventListener('keydown',e=>{const pv=e.target.closest&&e.target.closest('[data-act=verso]');if(pv&&(e.key==='Enter'||e.key===' ')){e.preventDefault();A.verso(pv.dataset.arg);return}
+ if(P){if(e.key==='Escape')fecha();else if(e.key==='Tab'){const f=[...$('painel').querySelectorAll('.fl button,.fl textarea')],z=f[f.length-1];if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();f[0].focus()}}return}
+ if(!S.dia)return;if(e.key==='Escape'){S.dia=null;render()}else if(e.key==='Tab'){const f=[...$('folha').querySelectorAll('.fl button,.fl input,.fl select,.fl summary')].filter(x=>x.offsetParent);const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
 $('perfil').innerHTML=Object.entries(PERFIS).map(([k,t])=>`<option value="${k}">${t}</option>`).join('');
 $('perfil').addEventListener('change',e=>perfil(e.target.value));
 
@@ -772,9 +890,10 @@ function fit(){const st=$('stage'),f=$('frame');st.className=dev==='auto'?'':'de
 $('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dev=b.dataset.dev;$('seg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));fit()});
 addEventListener('resize',fit);
 setInterval(tick,30000);
-function start(data){if(data&&data.S&&data.S.perfil){S=Object.assign(seed(),data.S);S.events=S.events.filter(e=>!['Culto de celebração','Encontro de células'].includes(e.t)).map(e=>({...e,v:({lideres:['lider','ministerio','pregador'],pregadores:['pregador']})[e.v]||e.v}));if(!S.esc.lideres)S.esc=seedEsc();S.requests.forEach(q=>{q.v=q.v||['todos'];q.de=q.de||'lider'})}fit();render()}
+function start(data){if(data&&data.S&&data.S.perfil){S=Object.assign(seed(),data.S);S.events=S.events.filter(e=>!['Culto de celebração','Encontro de células'].includes(e.t)).map(e=>({...e,v:({lideres:['lider','ministerio','pregador'],pregadores:['pregador']})[e.v]||e.v}));if(!S.esc.lideres)S.esc=seedEsc();S.content.forEach(c=>{c.v=({membros:['membro'],lideres:['lider','ministerio','pregador','presidente']})[c.v]||c.v});S.requests.forEach(q=>{q.v=q.v||['todos'];q.de=q.de||'lider'})}fit();render()}
 window.claude?.hot?.snapshot(()=>({S}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 </script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 </body>
 </html>
