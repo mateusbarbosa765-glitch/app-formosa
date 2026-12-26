@@ -19,3 +19,9 @@ Usado com permissão. Mudança feita: texto convertido para JSON, sem as notas d
 
 Almeida Revista e Corrigida, Lisboa, 1911: domínio público. Convertida sem notas nem títulos.
 Arquivos de origem das duas últimas: https://github.com/seven1m/open-bibles
+
+Leitura de PDF: pdf.js 4.10 (Mozilla), licença Apache 2.0, em `vendor/`.
+
+## Publicação
+O endereço público sai da ramificação `gh-pages`. Envie sempre `main` e `gh-pages` juntas.
+Os estudos ficam em `estudos/<id>.json`, uma lista de páginas com blocos de texto.
